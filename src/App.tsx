@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
+import kamrulPortraitImg from './assets/images/kamrul_hasan_portrait.jpg';
 import aurixCoverImg from './assets/images/project_aurix_cover.jpg';
 import aurixDashboardImg from './assets/images/project_aurix_dashboard.jpg';
 import aurixAiBotImg from './assets/images/project_aurix_ai_bot.jpg';
@@ -543,17 +544,31 @@ export default function App() {
                   <span>Manikganj Govt. High School</span>
                 </div>
 
-                {/* Name */}
-                <div className="space-y-2">
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.1] text-balance">
-                    Kamrul Hasan
-                  </h1>
+                {/* Portrait + Name Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+                  <div className="relative w-36 sm:w-44 aspect-[4/3] shrink-0 overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b0f19] shadow-[0_0_30px_rgba(0,245,212,0.12)]">
+                    <img
+                      src={kamrulPortraitImg}
+                      alt="Kamrul Hasan — CSE Student & Software Developer"
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
+                    />
+                  </div>
 
-                  {/* Unboxed tagline */}
-                  <p className="text-xs sm:text-sm text-slate-400">
-                    CSE Undergraduate <span aria-hidden="true">·</span> Competitive Programmer{' '}
-                    <span aria-hidden="true">·</span> Indie Game &amp; Software Developer
-                  </p>
+                  <div className="space-y-2">
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.08] text-balance">
+                      Kamrul Hasan
+                    </h1>
+
+                    {/* Unboxed tagline */}
+                    <p className="text-xs sm:text-sm text-slate-400">
+                      CSE Undergraduate <span aria-hidden="true">·</span> Competitive Programmer{' '}
+                      <span aria-hidden="true">·</span> Indie Game &amp; Software Developer
+                    </p>
+                  </div>
                 </div>
 
                 {/* Dynamic Typing Role Line */}
