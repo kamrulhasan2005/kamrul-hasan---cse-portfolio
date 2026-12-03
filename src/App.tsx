@@ -26,6 +26,8 @@ import {
   Trophy,
   MapPin,
   RotateCcw,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
@@ -233,7 +235,7 @@ const SKILLS: SkillItem[] = [
     name: 'C',
     group: 'Programming Languages',
     summary: 'Low-level memory management, pointers, structured programming, and foundational systems logic.',
-    usageContext: 'University CSE lab coursework at GSTU and foundational algorithmic problem-solving.',
+    usageContext: 'University CSE lab coursework at Gopalganj Science and Technology University and foundational algorithmic problem-solving.',
   },
   {
     name: 'C++',
@@ -276,7 +278,7 @@ const SKILLS: SkillItem[] = [
     name: 'Digital Electronics',
     group: 'Core CS Concepts',
     summary: 'Boolean algebra, combinational & sequential logic circuits, flip-flops, and hardware fundamentals.',
-    usageContext: 'Core B.Sc. in CSE hardware architecture coursework at GSTU.',
+    usageContext: 'Core B.Sc. in CSE hardware architecture coursework at Gopalganj Science and Technology University.',
   },
   // Tools & Environments
   {
@@ -342,12 +344,29 @@ const MARS_ROUTE_MODES = {
 };
 
 const TYPED_ROLES = [
-  'CSE Student at GSTU',
+  'CSE Student at Gopalganj Science and Technology University',
   'Competitive Programmer',
   'Game & Web Developer',
 ];
 
 export default function App() {
+  // Theme state (Dark / Light mode with localStorage persistence)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    }
+    return 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove('dark', 'light');
+    root.classList.add(theme);
+    window.localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   // Dynamic typing state
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedRole, setDisplayedRole] = useState('');
@@ -513,8 +532,27 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Zone 3: 1 primary action */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Theme Toggle + Primary Action */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
+            >
+              {theme === 'dark' ? (
+                <>
+                  <Sun className="h-3.5 w-3.5 text-[#00f5d4]" />
+                  <span>Light</span>
+                </>
+              ) : (
+                <>
+                  <Moon className="h-3.5 w-3.5 text-[#00f5d4]" />
+                  <span>Dark</span>
+                </>
+              )}
+            </button>
             <a
               href="https://wa.me/8801733884766"
               target="_blank"
@@ -537,7 +575,9 @@ export default function App() {
               <div className="space-y-6">
                 {/* Unboxed metadata kicker */}
                 <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                  <span className="text-[#00f5d4]">B.Sc. in CSE @ GSTU</span>
+                  <span className="text-[#00f5d4]">
+                    B.Sc. in CSE @ Gopalganj Science and Technology University
+                  </span>
                   <span aria-hidden="true">·</span>
                   <span>Notre Dame College, Dhaka</span>
                   <span aria-hidden="true">·</span>
@@ -575,7 +615,7 @@ export default function App() {
                 <div className="flex items-center gap-2.5 rounded-xl border border-slate-800/90 bg-[#0b0f19]/90 px-4 py-3">
                   <Gamepad2 className="h-4 w-4 text-[#00f5d4] shrink-0" />
                   <span className="text-xs font-mono text-slate-400 shrink-0">Active Role:</span>
-                  <span className="font-mono text-sm sm:text-base font-semibold text-[#00f5d4] truncate">
+                  <span className="font-mono text-sm sm:text-base font-semibold text-[#00f5d4] min-w-0">
                     {displayedRole}
                   </span>
                   <span
@@ -605,7 +645,7 @@ export default function App() {
                   </a>
                   <a
                     href="#competitive"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#7b2cbf]/70 bg-[#7b2cbf]/15 px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#7b2cbf]/25 hover:border-[#00f5d4]/60 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#7b2cbf]/70 bg-[#7b2cbf]/15 px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white hover:bg-[#7b2cbf]/25 hover:border-[#00f5d4]/60 transition-colors whitespace-nowrap shrink-0"
                   >
                     <Trophy className="h-4 w-4 text-[#00f5d4]" />
                     <span>Competitive Profiles</span>
@@ -765,7 +805,7 @@ export default function App() {
                 <div className="text-slate-400 font-mono">Academic Journey</div>
                 <div className="text-slate-200 space-y-1">
                   <div>
-                    <strong className="text-white">University:</strong> GSTU (B.Sc. in CSE)
+                    <strong className="text-white">University:</strong> Gopalganj Science and Technology University (B.Sc. in CSE)
                   </div>
                   <div>
                     <strong className="text-white">College:</strong> Notre Dame College, Dhaka (HSC)
@@ -948,7 +988,7 @@ export default function App() {
                           </span>
                         </div>
                       )}
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/25 to-transparent" />
+                      <div className="theme-image-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0f19] via-[#0b0f19]/25 to-transparent" />
                     </div>
 
                     {/* Card Content */}
@@ -1054,7 +1094,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setActiveVideoModal(true)}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/25 px-4 py-2 text-xs font-semibold text-white hover:bg-[#7b2cbf]/40 transition-colors whitespace-nowrap shrink-0"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/25 px-4 py-2 text-xs font-semibold text-slate-900 dark:text-white hover:bg-[#7b2cbf]/40 transition-colors whitespace-nowrap shrink-0"
                           >
                             <Play className="h-3.5 w-3.5 text-[#00f5d4]" />
                             <span>Watch Pitch Video</span>
@@ -1322,8 +1362,8 @@ export default function App() {
                 </div>
 
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  Aggregated problem submissions across AtCoder, UVA, LightOJ, CSES, and GSTU
-                  intra-university programming training contests.
+                  Aggregated problem submissions across AtCoder, UVA, LightOJ, CSES, and Gopalganj
+                  Science and Technology University intra-university programming training contests.
                 </p>
               </div>
 
@@ -1389,7 +1429,7 @@ export default function App() {
             </h2>
             <p className="text-sm text-slate-400 max-w-2xl">
               Academic progression from Secondary School in Manikganj to Higher Secondary in Dhaka
-              and Computer Science &amp; Engineering at GSTU.
+              and Computer Science &amp; Engineering at Gopalganj Science and Technology University.
             </p>
           </div>
 
@@ -1407,7 +1447,7 @@ export default function App() {
                   </div>
                   <div className="space-y-1">
                     <h3 className="font-display text-lg font-bold text-white">
-                      Gopalganj Science and Technology University (GSTU)
+                      Gopalganj Science and Technology University
                     </h3>
                     <p className="text-xs font-medium text-[#00f5d4]">
                       B.Sc. in Computer Science and Engineering (CSE)
@@ -1784,7 +1824,7 @@ export default function App() {
       <footer className="border-t border-slate-800/80 bg-[#080b12] py-10">
         <div className="mx-auto max-w-7xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {new Date().getFullYear()} Kamrul Hasan · B.Sc. in CSE, GSTU.
+            © {new Date().getFullYear()} Kamrul Hasan · B.Sc. in CSE, Gopalganj Science and Technology University.
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <a
@@ -1901,6 +1941,15 @@ export default function App() {
         >
           <Mail className="h-4 w-4" />
         </a>
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          className="p-2 text-slate-300 hover:text-[#00f5d4] transition-colors"
+        >
+          {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        </button>
       </div>
 
       {/* MARSWALK PITCH VIDEO MODAL */}
@@ -1913,7 +1962,7 @@ export default function App() {
           onClick={() => setActiveVideoModal(false)}
         >
           <div
-            className="w-full max-w-3xl rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-4"
+            className="theme-dark-modal w-full max-w-3xl rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -1970,7 +2019,7 @@ export default function App() {
           onClick={() => setSelectedProjectModal(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-5"
+            className="theme-dark-modal w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-5"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
@@ -2073,7 +2122,7 @@ export default function App() {
                   href={selectedProjectModal.videoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/30 px-4 py-2 text-xs font-medium text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/30 px-4 py-2 text-xs font-medium text-slate-900 dark:text-white"
                 >
                   <Play className="h-3.5 w-3.5 text-[#00f5d4]" />
                   <span>Watch YouTube Pitch</span>

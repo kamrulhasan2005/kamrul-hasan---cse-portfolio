@@ -13,6 +13,12 @@
     background-color: #0b0f19;
     color: #f1f5f9;
     overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  html.light body {
+    background-color: #f8fafc;
+    color: #0f172a;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -30,4 +36,110 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Crisp Light Mode Surface & Typography Tokens */
+html.light #top {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.light header {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light footer {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+}
+
+html.light .bg-\[\#0b0f19\],
+html.light .bg-\[\#0b0f19\]\/90,
+html.light .bg-slate-950 {
+  background-color: #f1f5f9 !important;
+}
+
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/45,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/65,
+html.light .bg-slate-900\/75,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/95,
+html.light .bg-slate-900 {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/90 {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .hover\:bg-slate-800:hover {
+  background-color: #e2e8f0 !important;
+}
+
+html.light .text-white,
+html.light .text-slate-100,
+html.light .text-slate-200 {
+  color: #0f172a !important;
+}
+
+html.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400,
+html.light .text-slate-500 {
+  color: #475569 !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+
+html.light .text-\[\#00f5d4\] {
+  color: #0f766e !important;
+}
+
+html.light .hover\:text-\[\#00f5d4\]:hover,
+html.light .group:hover .group-hover\:text-\[\#00f5d4\] {
+  color: #0d9488 !important;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/90,
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/90 {
+  border-color: #cbd5e1 !important;
+}
+
+html.light .bg-\[\#00f5d4\]\/10 {
+  background-color: rgba(13, 148, 136, 0.1) !important;
+}
+
+html.light .border-\[\#00f5d4\]\/30,
+html.light .border-\[\#00f5d4\]\/40 {
+  border-color: rgba(13, 148, 136, 0.35) !important;
+}
+
+html.light .bg-\[\#7b2cbf\]\/15,
+html.light .bg-\[\#7b2cbf\]\/20,
+html.light .bg-\[\#7b2cbf\]\/25,
+html.light .bg-\[\#7b2cbf\]\/30 {
+  background-color: rgba(123, 44, 191, 0.1) !important;
+}
+
+html.light .theme-dark-modal {
+  background-color: #ffffff !important;
+}
+
+html.light .theme-image-overlay {
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.1), transparent) !important;
 }
