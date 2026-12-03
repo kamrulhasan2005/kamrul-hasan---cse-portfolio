@@ -29,6 +29,16 @@ import {
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
+import aurixDashboardImg from './assets/images/project_aurix_dashboard.jpg';
+import aurixLiveGraphImg from './assets/images/project_aurix_live_graph.jpg';
+import aurixGoldPriceImg from './assets/images/project_aurix_gold_price.jpg';
+import aurixSilverPriceImg from './assets/images/project_aurix_silver_price.jpg';
+import aurixGoldCalcImg from './assets/images/project_aurix_gold_calculator.jpg';
+import aurixWeightConvImg from './assets/images/project_aurix_weight_converter.jpg';
+import aurixFinancialImg from './assets/images/project_aurix_financial_overview.jpg';
+import aurixBackupImg from './assets/images/project_aurix_backup_restore.jpg';
+import aurixSettingsImg from './assets/images/project_aurix_settings.jpg';
+import aurixHelpImg from './assets/images/project_aurix_help_guide.jpg';
 import kamrulRunImg from './assets/images/project_kamrul_run_game_1794133402301.jpg';
 import hungryKamrulImg from './assets/images/project_hungry_kamrul_1794132286269.jpg';
 import battleshipImg from './assets/images/project_battleship_strategy_1794132287923.jpg';
@@ -37,13 +47,32 @@ import tutorkhojiImg from './assets/images/project_tutorkhoji_edtech_17941322891
 // Bundled high-resolution project visuals
 const PROJECT_IMAGES = {
   marswalk: marswalkImg,
+  aurixDashboard: aurixDashboardImg,
   kamrulRun: kamrulRunImg,
   hungryKamrul: hungryKamrulImg,
   battleship: battleshipImg,
   tutorkhoji: tutorkhojiImg,
 };
 
+const AURIX_GALLERY = [
+  { src: aurixDashboardImg, label: 'Dashboard' },
+  { src: aurixLiveGraphImg, label: 'Live Market Graph' },
+  { src: aurixGoldPriceImg, label: 'Gold Price (BAJUS)' },
+  { src: aurixSilverPriceImg, label: 'Silver Price' },
+  { src: aurixGoldCalcImg, label: 'Gold Calculator' },
+  { src: aurixWeightConvImg, label: 'Weight Converter' },
+  { src: aurixFinancialImg, label: 'Financial Overview' },
+  { src: aurixBackupImg, label: 'Backup & Restore' },
+  { src: aurixSettingsImg, label: 'Settings (BN/EN)' },
+  { src: aurixHelpImg, label: 'Help & Guide' },
+];
+
 type ProjectCategory = 'all' | 'games' | 'web';
+
+interface ProjectGalleryItem {
+  src: string;
+  label: string;
+}
 
 interface ProjectItem {
   id: string;
@@ -56,6 +85,7 @@ interface ProjectItem {
   highlights: string[];
   techMeta: string;
   image: string;
+  gallery?: ProjectGalleryItem[];
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
@@ -87,6 +117,27 @@ const PROJECTS: ProjectItem[] = [
     videoUrl: 'https://www.youtube.com/watch?v=JXl74cluCks',
     youtubeEmbedUrl: 'https://www.youtube.com/embed/JXl74cluCks',
     featuredWide: true,
+  },
+  {
+    id: 'aurix',
+    title: 'AURIX — Commodity Calculator',
+    subtitle: 'Smart Jewellery Business & Commodity Platform',
+    categoryLabel: 'FinTech & Business SaaS · AI Web Platform',
+    filterCategory: 'web',
+    tagline: 'Precision. Value. Control.',
+    description:
+      'An offline-capable progressive web platform uniting Bangladeshi traditional jewellery weight and pricing rules (Bhori, Ana, Roti, Point, Gram) with international commodity markets. Features live Gold, Silver, Crude Oil, and USD/BDT rates, interactive market graphs, 24K–18K calculators, jewellery stock & financial overview, smart Money Receipt PDF/Image export & one-click printing, an AI Assistant, JSON backup/restore, and full Bangla & English support.',
+    highlights: [
+      'Live Market Prices & Interactive Graphs: Real-time Gold, Silver, Crude Oil, and USD/BDT tracking with BAJUS rate syncing and multi-timeframe market charts',
+      'Bangladeshi & International Calculators: 24K, 22K, 21K, 18K, and Sanatan pricing across Bhori, Ana, Roti, Point, Gram, Ounce, and Kilogram with making/discount %',
+      'Smart Jewellery Business Suite & AI Assistant: Stock management, financial overview, Money Receipt PDF/Image export & printing, calculation history, JSON backup/restore, offline IndexedDB storage, and Bangla/English UI',
+    ],
+    techMeta:
+      'Offline-First PWA · IndexedDB · Live Market Charts · AI Assistant · PDF/Image Receipt Export · Bangla & English',
+    image: PROJECT_IMAGES.aurixDashboard,
+    gallery: AURIX_GALLERY,
+    liveUrl: 'https://aurix-commodity-calculator.vercel.app/',
+    liveLabel: 'Launch Live App',
   },
   {
     id: 'kamrul-run',
@@ -300,7 +351,13 @@ export default function App() {
   const [marsRouteMode, setMarsRouteMode] = useState<'shortest' | 'safest' | 'science'>('science');
   const [activeVideoModal, setActiveVideoModal] = useState(false);
   const [selectedProjectModal, setSelectedProjectModal] = useState<ProjectItem | null>(null);
+  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
+
+  const openProjectModal = (project: ProjectItem) => {
+    setActiveGalleryIndex(0);
+    setSelectedProjectModal(project);
+  };
 
   // Skills filter & active inspector
   const [skillCategoryFilter, setSkillCategoryFilter] = useState<string>('All');
@@ -630,6 +687,23 @@ export default function App() {
                   </a>
 
                   <a
+                    href="https://aurix-commodity-calculator.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
+                        AURIX — Commodity Calculator
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
+                    </div>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Live Gold/Silver/Oil · Bhori-Gram Converter · Stock, Receipts &amp; AI Assistant
+                    </p>
+                  </a>
+
+                  <a
                     href="https://kamrul-run.ai.studio"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -721,10 +795,10 @@ export default function App() {
             >
               <div className="text-xs text-slate-400">Featured Software &amp; Games</div>
               <div className="mt-1 font-mono text-3xl font-bold text-white tabular-nums">
-                5 Projects
+                {PROJECTS.length} Projects
               </div>
               <div className="mt-1 text-xs text-slate-400 group-hover:text-slate-200 transition-colors">
-                MARSWALK · Kamrul Run · Hungry Kamrul · Battleship · TutorKhoji
+                MARSWALK · AURIX · Kamrul Run · Hungry Kamrul · Battleship · TutorKhoji
               </div>
             </a>
 
@@ -754,8 +828,9 @@ export default function App() {
                 01. Featured Projects
               </h2>
               <p className="text-sm text-slate-400 max-w-2xl">
-                Turning algorithmic logic into interactive planetary mission planners, endless
-                runners, nostalgic arcade games, naval combat simulations, and EdTech platforms.
+                Turning algorithmic logic into interactive planetary mission planners, FinTech
+                commodity &amp; jewellery platforms, endless runners, nostalgic arcade games, naval
+                combat simulations, and EdTech platforms.
               </p>
             </div>
 
@@ -776,7 +851,7 @@ export default function App() {
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                All (5)
+                All ({PROJECTS.length})
               </button>
               <button
                 type="button"
@@ -789,7 +864,7 @@ export default function App() {
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                Games (3)
+                Games ({PROJECTS.filter((p) => p.filterCategory === 'games').length})
               </button>
               <button
                 type="button"
@@ -802,7 +877,7 @@ export default function App() {
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
-                Web &amp; Space (2)
+                Web &amp; Apps ({PROJECTS.filter((p) => p.filterCategory === 'web').length})
               </button>
             </div>
           </div>
@@ -841,7 +916,7 @@ export default function App() {
                           onError={() =>
                             setImageErrors((prev) => ({ ...prev, [project.id]: true }))
                           }
-                          onClick={() => setSelectedProjectModal(project)}
+                          onClick={() => openProjectModal(project)}
                           className="h-full w-full object-cover object-center cursor-pointer transition-transform duration-200 group-hover:scale-[1.02]"
                         />
                       ) : (
@@ -979,7 +1054,7 @@ export default function App() {
 
                         <button
                           type="button"
-                          onClick={() => setSelectedProjectModal(project)}
+                          onClick={() => openProjectModal(project)}
                           className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium text-slate-400 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0 ml-auto"
                         >
                           <span>Inspect Details</span>
@@ -1896,13 +1971,40 @@ export default function App() {
             </div>
 
             {!imageErrors[selectedProjectModal.id] && (
-              <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
-                <img
-                  src={selectedProjectModal.image}
-                  alt={selectedProjectModal.title}
-                  referrerPolicy="no-referrer"
-                  className="max-h-72 w-full object-cover"
-                />
+              <div className="space-y-2.5">
+                <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+                  <img
+                    src={
+                      selectedProjectModal.gallery?.[activeGalleryIndex]?.src ??
+                      selectedProjectModal.image
+                    }
+                    alt={
+                      selectedProjectModal.gallery?.[activeGalleryIndex]?.label
+                        ? `${selectedProjectModal.title} — ${selectedProjectModal.gallery[activeGalleryIndex].label}`
+                        : selectedProjectModal.title
+                    }
+                    referrerPolicy="no-referrer"
+                    className="max-h-80 w-full object-cover object-top"
+                  />
+                </div>
+                {selectedProjectModal.gallery && selectedProjectModal.gallery.length > 1 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedProjectModal.gallery.map((item, idx) => (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => setActiveGalleryIndex(idx)}
+                        className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                          activeGalleryIndex === idx
+                            ? 'bg-[#00f5d4] text-[#0b0f19] font-semibold'
+                            : 'border border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700 hover:text-white'
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
