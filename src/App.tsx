@@ -29,7 +29,10 @@ import {
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
+import aurixCoverImg from './assets/images/project_aurix_cover.jpg';
 import aurixDashboardImg from './assets/images/project_aurix_dashboard.jpg';
+import aurixAiBotImg from './assets/images/project_aurix_ai_bot.jpg';
+import aurixReceiptMakerImg from './assets/images/project_aurix_receipt_maker.jpg';
 import aurixLiveGraphImg from './assets/images/project_aurix_live_graph.jpg';
 import aurixGoldPriceImg from './assets/images/project_aurix_gold_price.jpg';
 import aurixSilverPriceImg from './assets/images/project_aurix_silver_price.jpg';
@@ -47,7 +50,7 @@ import tutorkhojiImg from './assets/images/project_tutorkhoji_edtech_17941322891
 // Bundled high-resolution project visuals
 const PROJECT_IMAGES = {
   marswalk: marswalkImg,
-  aurixDashboard: aurixDashboardImg,
+  aurixCover: aurixCoverImg,
   kamrulRun: kamrulRunImg,
   hungryKamrul: hungryKamrulImg,
   battleship: battleshipImg,
@@ -56,6 +59,8 @@ const PROJECT_IMAGES = {
 
 const AURIX_GALLERY = [
   { src: aurixDashboardImg, label: 'Dashboard' },
+  { src: aurixAiBotImg, label: 'AI Bot Assistant' },
+  { src: aurixReceiptMakerImg, label: 'Receipt (Print / PDF / PNG)' },
   { src: aurixLiveGraphImg, label: 'Live Market Graph' },
   { src: aurixGoldPriceImg, label: 'Gold Price (BAJUS)' },
   { src: aurixSilverPriceImg, label: 'Silver Price' },
@@ -129,15 +134,16 @@ const PROJECTS: ProjectItem[] = [
       'An offline-capable progressive web platform uniting Bangladeshi traditional jewellery weight and pricing rules (Bhori, Ana, Roti, Point, Gram) with international commodity markets. Features live Gold, Silver, Crude Oil, and USD/BDT rates, interactive market graphs, 24K–18K calculators, jewellery stock & financial overview, smart Money Receipt PDF/Image export & one-click printing, an AI Assistant, JSON backup/restore, and full Bangla & English support.',
     highlights: [
       'Live Market Prices & Interactive Graphs: Real-time Gold, Silver, Crude Oil, and USD/BDT tracking with BAJUS rate syncing and multi-timeframe market charts',
-      'Bangladeshi & International Calculators: 24K, 22K, 21K, 18K, and Sanatan pricing across Bhori, Ana, Roti, Point, Gram, Ounce, and Kilogram with making/discount %',
-      'Smart Jewellery Business Suite & AI Assistant: Stock management, financial overview, Money Receipt PDF/Image export & printing, calculation history, JSON backup/restore, offline IndexedDB storage, and Bangla/English UI',
+      'AI Bot Assistant & Smart Receipt Maker: Conversational AI Bot for instant rate/weight queries and slip creation, paired with one-click Print, PDF download, and PNG image receipt export',
+      'Bangladeshi & International Calculators + Business Suite: 24K–18K/Sanatan pricing across Bhori, Ana, Roti, Point, Gram, Ounce, and Kg, stock & financial overview, JSON backup/restore, offline IndexedDB storage, and Bangla/English UI',
     ],
     techMeta:
-      'Offline-First PWA · IndexedDB · Live Market Charts · AI Assistant · PDF/Image Receipt Export · Bangla & English',
-    image: PROJECT_IMAGES.aurixDashboard,
+      'Offline-First PWA · IndexedDB · AI Bot · One-Click Print/PDF/PNG Receipts · Live Market Charts · Bangla & English',
+    image: PROJECT_IMAGES.aurixCover,
     gallery: AURIX_GALLERY,
     liveUrl: 'https://aurix-commodity-calculator.vercel.app/',
     liveLabel: 'Launch Live App',
+    githubUrl: 'https://github.com/kamrulhasan2005/aurix-commodity-calculator.git',
   },
   {
     id: 'kamrul-run',
