@@ -33,6 +33,7 @@ import {
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
 import racingCarXImg from './assets/images/project_racing_carx.jpg';
 import kamrulPortraitImg from './assets/images/kamrul_hasan_portrait.jpg';
+import kamrulPortraitLightImg from './assets/images/kamrul_hasan_portrait_light.jpg';
 import aurixCoverImg from './assets/images/project_aurix_cover.jpg';
 import aurixDashboardImg from './assets/images/project_aurix_dashboard.jpg';
 import aurixAiBotImg from './assets/images/project_aurix_ai_bot.jpg';
@@ -393,7 +394,7 @@ export default function App() {
       const saved = window.localStorage.getItem('portfolio-theme');
       if (saved === 'light' || saved === 'dark') return saved;
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -518,10 +519,10 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-[#00f5d4]/20 selection:text-[#00f5d4]">
-      {/* Subtle atmospheric top glow */}
+      {/* Subtle atmospheric top glow matching clean Apple/SaaS aesthetic */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[460px] bg-[radial-gradient(ellipse_80%_50%_at_50%_-15%,rgba(0,245,212,0.12),rgba(123,44,191,0.08),transparent)]"
+        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_75%_45%_at_50%_-10%,rgba(59,130,246,0.12),rgba(139,92,246,0.06),transparent)] dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_-10%,rgba(59,130,246,0.14),rgba(99,102,241,0.06),transparent)]"
       />
 
       {/* Top Bar Contract: Strictly 3 zones separated by gap-8 */}
@@ -623,15 +624,17 @@ export default function App() {
 
                 {/* Portrait + Name Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
-                  <div className="relative w-36 sm:w-44 aspect-[4/3] shrink-0 overflow-hidden rounded-2xl border border-slate-700/80 bg-[#0b0f19] shadow-[0_0_30px_rgba(0,245,212,0.12)]">
+                  <div
+                    className={`relative w-36 sm:w-44 aspect-[4/3] shrink-0 overflow-hidden rounded-2xl border shadow-sm transition-colors ${
+                      theme === 'light'
+                        ? 'border-slate-200 bg-white'
+                        : 'border-zinc-800 bg-[#08090c]'
+                    }`}
+                  >
                     <img
-                      src={kamrulPortraitImg}
+                      src={theme === 'light' ? kamrulPortraitLightImg : kamrulPortraitImg}
                       alt="Kamrul Hasan — CSE Student & Software Developer"
                       className="h-full w-full object-cover object-center"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10"
                     />
                   </div>
 
@@ -675,7 +678,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href="#projects"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#00f5d4] px-5 py-2.5 text-sm font-semibold text-[#0b0f19] shadow-[0_0_25px_rgba(0,245,212,0.25)] hover:bg-[#00f5d4]/90 transition-all whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#00f5d4] px-5 py-2.5 text-sm font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-all whitespace-nowrap shrink-0"
                   >
                     <span>Explore Projects</span>
                     <ChevronRight className="h-4 w-4" />
@@ -805,7 +808,7 @@ export default function App() {
                     href="https://racing-carx.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-sky-400/60 transition-colors"
+                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
@@ -990,7 +993,7 @@ export default function App() {
                   key={project.id}
                   className={`group rounded-2xl border backdrop-blur-md overflow-hidden flex flex-col justify-between transition-colors ${
                     isRacingCarX
-                      ? 'border-sky-500/40 bg-white dark:bg-gradient-to-br dark:from-slate-900/90 dark:via-slate-900/75 dark:to-sky-950/35 shadow-[0_0_30px_rgba(56,189,248,0.1)] hover:border-sky-400/70'
+                      ? 'border-slate-800/90 bg-slate-900/60 hover:border-[#00f5d4]/50'
                       : 'border-slate-800/90 bg-slate-900/60 hover:border-[#00f5d4]/50'
                   } ${isMarswalk && projectFilter === 'all' ? 'md:col-span-2' : ''}`}
                 >
@@ -1116,7 +1119,7 @@ export default function App() {
                             {project.techBadges.map((badge) => (
                               <span
                                 key={badge}
-                                className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-mono text-sky-700 dark:text-sky-300"
+                                className="rounded-md border border-blue-500/20 bg-blue-500/10 px-2 py-0.5 text-[11px] font-mono text-blue-700 dark:text-blue-300"
                               >
                                 {badge}
                               </span>
@@ -1235,7 +1238,7 @@ export default function App() {
                     onClick={() => setSelectedSkill(skill)}
                     className={`text-left rounded-xl border p-4 transition-all ${
                       isSelected
-                        ? 'border-[#00f5d4] bg-slate-900/95 shadow-[0_0_20px_rgba(0,245,212,0.12)]'
+                        ? 'border-[#00f5d4] bg-slate-900/95 ring-1 ring-blue-500/20'
                         : 'border-slate-800/80 bg-slate-900/45 hover:border-slate-700 hover:bg-slate-900/75'
                     }`}
                   >
@@ -2140,7 +2143,7 @@ export default function App() {
                 {selectedProjectModal.techBadges.map((badge) => (
                   <span
                     key={badge}
-                    className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-mono text-sky-700 dark:text-sky-300"
+                    className="rounded-md border border-blue-500/20 bg-blue-500/10 px-2.5 py-1 text-xs font-mono text-blue-700 dark:text-blue-300"
                   >
                     {badge}
                   </span>
