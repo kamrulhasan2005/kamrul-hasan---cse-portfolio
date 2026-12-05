@@ -388,20 +388,20 @@ const TYPED_ROLES = [
 ];
 
 export default function App() {
-  // Theme state (Dark / Light mode with localStorage persistence)
+  // Theme state (Starts in Dark Mode; one-click switch to White Mode)
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('portfolio-theme');
+      const saved = window.localStorage.getItem('portfolio-theme-v2');
       if (saved === 'light' || saved === 'dark') return saved;
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {
     const root = document.documentElement;
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
-    window.localStorage.setItem('portfolio-theme', theme);
+    window.localStorage.setItem('portfolio-theme-v2', theme);
   }, [theme]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
