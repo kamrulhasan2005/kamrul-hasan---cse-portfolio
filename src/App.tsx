@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
+import racingCarXImg from './assets/images/project_racing_carx.jpg';
 import kamrulPortraitImg from './assets/images/kamrul_hasan_portrait.jpg';
 import aurixCoverImg from './assets/images/project_aurix_cover.jpg';
 import aurixDashboardImg from './assets/images/project_aurix_dashboard.jpg';
@@ -54,6 +55,7 @@ import tutorkhojiImg from './assets/images/project_tutorkhoji_edtech_17941322891
 const PROJECT_IMAGES = {
   marswalk: marswalkImg,
   aurixCover: aurixCoverImg,
+  racingCarX: racingCarXImg,
   kamrulRun: kamrulRunImg,
   hungryKamrul: hungryKamrulImg,
   battleship: battleshipImg,
@@ -92,11 +94,13 @@ interface ProjectItem {
   description: string;
   highlights: string[];
   techMeta: string;
+  techBadges?: string[];
   image: string;
   gallery?: ProjectGalleryItem[];
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
+  githubLabel?: string;
   videoUrl?: string;
   youtubeEmbedUrl?: string;
   featuredWide?: boolean;
@@ -147,6 +151,39 @@ const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://aurix-commodity-calculator.vercel.app/',
     liveLabel: 'Launch Live App',
     githubUrl: 'https://github.com/kamrulhasan2005/aurix-commodity-calculator.git',
+  },
+  {
+    id: 'racing-carx',
+    title: 'Racing-CarX — 3D Ultimate Traffic Racer',
+    subtitle: 'Full-Stack / 3D Web Game Developer',
+    categoryLabel: '3D WebGL Racing · Three.js & Web Audio',
+    filterCategory: 'games',
+    tagline: '10 3D Vehicles · 6 Game Modes · 6-Gear Procedural Synth',
+    description:
+      'A full-featured, mobile-ready 3D third-person traffic racing game built from scratch with Three.js and React. Features 10 customizable 3D vehicles, 5 dynamic Day/Evening worlds, 6 playable game modes including an 8-car Championship Race, procedural Web Audio 6-gear engine sound, and gyroscope tilt steering.',
+    highlights: [
+      'Interactive 3D Garage & Customization: 360° inertial drag-to-orbit turntable showcasing 10 distinct 3D vehicles across 6 classes (Sports, Muscle, SUV, Supercar, Premium, Hypercar) with live body paint, rims, window tint, spoilers, neon underglow, and a 4-category (Engine, Turbo, Handling, Brakes) 5-level upgrade system with before/after stats',
+      '6 Playable Game Modes: Championship Race (simultaneous 3-2-1-GO! grid start against 7 AI rivals with floating #1–#8 rank badges), Endless Traffic, Time Trial, Mission Mode, Free Drive, and Traffic Challenge',
+      '5 Procedural 3D Environments (Day & Evening): Modern City, Countryside (with overhead train bridge), Suspension Bridge, Coastal Highway, and Mountain Highway (with illuminated tunnels)',
+      'Mobile-First Controls & 60 FPS Optimization: Auto-landscape rotation lock, 3 selectable steering modes (Gyroscope Tilt, Arrow Buttons, Interactive Steering Wheel), multi-touch pedals, keyboard driving, object-pooled Traffic AI, 3D particle FX (tire smoke, nitro sparks, crash bursts), and a procedural 6-gear Web Audio API synthesizer',
+    ],
+    techMeta:
+      'React 19 · Three.js · Vite · JavaScript · Web Audio API · CSS3 · LocalStorage · DeviceOrientation API',
+    techBadges: [
+      'React 19',
+      'Three.js',
+      'Vite',
+      'JavaScript',
+      'Web Audio API',
+      'CSS3',
+      'LocalStorage',
+      'DeviceOrientation API',
+    ],
+    image: PROJECT_IMAGES.racingCarX,
+    liveUrl: 'https://racing-carx.vercel.app/',
+    liveLabel: 'Play Live Demo',
+    githubUrl: 'https://github.com/kamrulhasan2005/Racing-CarX',
+    githubLabel: 'View Source on GitHub',
   },
   {
     id: 'kamrul-run',
@@ -765,6 +802,23 @@ export default function App() {
                   </a>
 
                   <a
+                    href="https://racing-carx.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-sky-400/60 transition-colors"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
+                        Racing-CarX — 3D Traffic Racer
+                      </span>
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
+                    </div>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Three.js 3D Garage · 8-Car Championship · 6-Gear Web Audio · Gyro Controls
+                    </p>
+                  </a>
+
+                  <a
                     href="https://kamrul-run.ai.studio"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -778,23 +832,6 @@ export default function App() {
                     </div>
                     <p className="mt-1 text-xs text-slate-400">
                       Fast-paced cyber endless runner arcade game · Play directly in browser
-                    </p>
-                  </a>
-
-                  <a
-                    href="https://hungry-kamrul.ai.studio/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
-                        Hungry Kamrul — Retro Snake Game
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
-                    </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Nokia-inspired classic pixel arcade Snake mechanics · Mobile &amp; Desktop
                     </p>
                   </a>
                 </div>
@@ -859,7 +896,7 @@ export default function App() {
                 {PROJECTS.length} Projects
               </div>
               <div className="mt-1 text-xs text-slate-400 group-hover:text-slate-200 transition-colors">
-                MARSWALK · AURIX · Kamrul Run · Hungry Kamrul · Battleship · TutorKhoji
+                MARSWALK · AURIX · Racing-CarX · Kamrul Run · Hungry Kamrul · Battleship · TutorKhoji
               </div>
             </a>
 
@@ -890,8 +927,8 @@ export default function App() {
               </h2>
               <p className="text-sm text-slate-400 max-w-2xl">
                 Turning algorithmic logic into interactive planetary mission planners, FinTech
-                commodity &amp; jewellery platforms, endless runners, nostalgic arcade games, naval
-                combat simulations, and EdTech platforms.
+                commodity &amp; jewellery platforms, 3D Three.js racing games, endless runners,
+                nostalgic arcade games, naval combat simulations, and EdTech platforms.
               </p>
             </div>
 
@@ -947,12 +984,15 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredProjects.map((project) => {
               const isMarswalk = project.id === 'marswalk';
+              const isRacingCarX = project.id === 'racing-carx';
               return (
                 <article
                   key={project.id}
-                  className={`group rounded-2xl border border-slate-800/90 bg-slate-900/60 backdrop-blur-md overflow-hidden flex flex-col justify-between transition-colors hover:border-[#00f5d4]/50 ${
-                    isMarswalk && projectFilter === 'all' ? 'md:col-span-2' : ''
-                  }`}
+                  className={`group rounded-2xl border backdrop-blur-md overflow-hidden flex flex-col justify-between transition-colors ${
+                    isRacingCarX
+                      ? 'border-sky-500/40 bg-white dark:bg-gradient-to-br dark:from-slate-900/90 dark:via-slate-900/75 dark:to-sky-950/35 shadow-[0_0_30px_rgba(56,189,248,0.1)] hover:border-sky-400/70'
+                      : 'border-slate-800/90 bg-slate-900/60 hover:border-[#00f5d4]/50'
+                  } ${isMarswalk && projectFilter === 'all' ? 'md:col-span-2' : ''}`}
                 >
                   <div
                     className={
@@ -1070,10 +1110,23 @@ export default function App() {
                           </div>
                         )}
 
-                        {/* Unboxed tech stack line */}
-                        <p className="pt-1 text-xs font-mono text-slate-400">
-                          {project.techMeta}
-                        </p>
+                        {/* Tech Stack Badges or Unboxed Tech Stack Line */}
+                        {project.techBadges ? (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {project.techBadges.map((badge) => (
+                              <span
+                                key={badge}
+                                className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-mono text-sky-700 dark:text-sky-300"
+                              >
+                                {badge}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="pt-1 text-xs font-mono text-slate-400">
+                            {project.techMeta}
+                          </p>
+                        )}
                       </div>
 
                       {/* Project Action Links */}
@@ -1109,7 +1162,7 @@ export default function App() {
                             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-4 py-2 text-xs font-medium text-slate-200 hover:border-[#00f5d4]/50 hover:text-white transition-colors whitespace-nowrap shrink-0"
                           >
                             <Github className="h-3.5 w-3.5" />
-                            <span>GitHub Repo</span>
+                            <span>{project.githubLabel || 'GitHub Repo'}</span>
                           </a>
                         )}
 
@@ -2082,6 +2135,19 @@ export default function App() {
               {selectedProjectModal.description}
             </p>
 
+            {selectedProjectModal.techBadges && (
+              <div className="flex flex-wrap gap-1.5">
+                {selectedProjectModal.techBadges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-mono text-sky-700 dark:text-sky-300"
+                  >
+                    {badge}
+                  </span>
+                ))}
+              </div>
+            )}
+
             <div className="space-y-2">
               <div className="text-xs font-mono text-[#00f5d4]">Engineering Highlights</div>
               <ul className="space-y-2 text-sm text-slate-300">
@@ -2114,7 +2180,7 @@ export default function App() {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 text-xs font-medium text-white"
                 >
                   <Github className="h-3.5 w-3.5" />
-                  <span>GitHub Repository</span>
+                  <span>{selectedProjectModal.githubLabel || 'GitHub Repository'}</span>
                 </a>
               )}
               {selectedProjectModal.videoUrl && (
