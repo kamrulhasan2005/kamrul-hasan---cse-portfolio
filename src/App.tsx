@@ -405,6 +405,38 @@ export default function App() {
   }, [theme]);
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+
+  // Pull-cord animation & live Bangladesh local time (BDT)
+  const [isPullingCord, setIsPullingCord] = useState(false);
+  const [bdTime, setBdTime] = useState(() =>
+    new Date().toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Dhaka',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    })
+  );
+
+  const handlePullSwitch = () => {
+    setIsPullingCord(true);
+    toggleTheme();
+    setTimeout(() => setIsPullingCord(false), 360);
+  };
+
+  useEffect(() => {
+    const updateClock = () => {
+      setBdTime(
+        new Date().toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Dhaka',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true,
+        })
+      );
+    };
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, []);
   // Dynamic typing state
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedRole, setDisplayedRole] = useState('');
@@ -518,23 +550,36 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#0b0f19] text-slate-100 selection:bg-[#00f5d4]/20 selection:text-[#00f5d4]">
-      {/* Subtle atmospheric top glow matching clean Apple/SaaS aesthetic */}
+    <div id="top" className="min-h-screen bg-[#111113] text-slate-100 selection:bg-[#00f5d4]/20 selection:text-[#00f5d4]">
+      {/* Subtle warm lamp / daylight atmospheric top glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_75%_45%_at_50%_-10%,rgba(59,130,246,0.12),rgba(139,92,246,0.06),transparent)] dark:bg-[radial-gradient(ellipse_75%_45%_at_50%_-10%,rgba(59,130,246,0.14),rgba(99,102,241,0.06),transparent)]"
+        className={`pointer-events-none fixed inset-x-0 top-0 -z-10 h-[580px] transition-opacity duration-500 ${
+          theme === 'dark'
+            ? 'bg-[radial-gradient(ellipse_65%_55%_at_72%_28%,rgba(244,184,96,0.16),rgba(244,184,96,0.04)_45%,transparent_72%)]'
+            : 'bg-[radial-gradient(ellipse_70%_50%_at_50%_-10%,rgba(217,119,6,0.07),rgba(59,130,246,0.04),transparent)]'
+        }`}
       />
 
-      {/* Top Bar Contract: Strictly 3 zones separated by gap-8 */}
+      {/* Top Bar Contract: Signature Wordmark + Tour Pill + Nav + Theme/WhatsApp */}
       <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b0f19]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
-          {/* Zone 1: Single text element wordmark */}
-          <a
-            href="#top"
-            className="font-display text-lg font-bold tracking-tight text-white hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-          >
-            Kamrul Hasan
-          </a>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5">
+          {/* Zone 1: Handwritten Signature Wordmark + Tour Pill */}
+          <div className="flex items-center gap-3 shrink-0">
+            <a
+              href="#top"
+              className="font-signature text-2xl sm:text-[1.75rem] font-bold tracking-normal text-white hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
+            >
+              Kamrul Hasan
+            </a>
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-1 rounded-full bg-[#00f5d4] px-3 py-1 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Play className="h-2.5 w-2.5 fill-current" />
+              <span>Tour</span>
+            </a>
+          </div>
 
           {/* Zone 2: 5 concise single-line navigation links */}
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
@@ -574,15 +619,15 @@ export default function App() {
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
+              onClick={handlePullSwitch}
+              aria-label={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Lamp Mode'}
+              title={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Lamp Mode'}
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
             >
               {theme === 'dark' ? (
                 <>
                   <Sun className="h-3.5 w-3.5 text-[#00f5d4]" />
-                  <span>Light</span>
+                  <span>White</span>
                 </>
               ) : (
                 <>
@@ -595,265 +640,348 @@ export default function App() {
               href="https://wa.me/8801733884766"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#00f5d4] px-4 py-2 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 rounded-full bg-[#00f5d4] px-4 py-1.5 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors whitespace-nowrap shrink-0"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              <span>Chat on WhatsApp</span>
+              <span>WhatsApp</span>
             </a>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pt-10 pb-28 space-y-24">
-        {/* HERO SECTION */}
-        <section className="space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Left Column: Identity, Dynamic Role, Bio, CTAs, Socials */}
-            <div className="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-slate-900/40 p-7 sm:p-9">
-              <div className="space-y-6">
-                {/* Unboxed metadata kicker */}
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-                  <span className="text-[#00f5d4]">
-                    B.Sc. in CSE @ Gopalganj Science and Technology University
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>Notre Dame College, Dhaka</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Manikganj Govt. High School</span>
-                </div>
+      <main className="mx-auto max-w-7xl px-6 pt-8 pb-28 space-y-24">
+        {/* HERO SECTION (Warm-Lamp Studio Desk Layout) */}
+        <section className="relative space-y-10">
+          {/* Interactive Hanging Light-Switch Pull Cord (Top Right) */}
+          <button
+            type="button"
+            onClick={handlePullSwitch}
+            aria-label="Pull light cord to toggle Dark and White mode"
+            title="Pull to switch Dark / White mode"
+            className={`hidden xl:flex flex-col items-center absolute -top-8 right-2 z-20 group cursor-pointer focus:outline-none ${
+              isPullingCord ? 'animate-pull-cord' : ''
+            }`}
+          >
+            <span
+              className={`block w-[1.5px] h-14 transition-colors ${
+                theme === 'dark'
+                  ? 'bg-zinc-600 group-hover:bg-amber-300'
+                  : 'bg-slate-300 group-hover:bg-amber-600'
+              }`}
+            />
+            <span
+              className={`block w-2.5 h-4 rounded-full border transition-all ${
+                theme === 'dark'
+                  ? 'bg-[#f4b860] border-amber-200 shadow-[0_0_16px_rgba(244,184,96,0.75)]'
+                  : 'bg-slate-800 border-slate-600 shadow-sm'
+              }`}
+            />
+            <span className="mt-1 text-[9px] font-mono tracking-widest text-slate-400 uppercase">
+              PULL
+            </span>
+          </button>
 
-                {/* Portrait + Name Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
-                  <div
-                    className={`relative w-36 sm:w-44 aspect-[4/3] shrink-0 overflow-hidden rounded-2xl border shadow-sm transition-colors ${
-                      theme === 'light'
-                        ? 'border-slate-200 bg-white'
-                        : 'border-zinc-800 bg-[#08090c]'
-                    }`}
-                  >
-                    <img
-                      src={theme === 'light' ? kamrulPortraitLightImg : kamrulPortraitImg}
-                      alt="Kamrul Hasan — CSE Student & Software Developer"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Column: Status Pill, Adaptive Portrait, Big Headline, Bio, Pill CTAs, Tech Line */}
+            <div className="lg:col-span-6 space-y-6">
+              {/* Status & Live Bangladesh Time Pill */}
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-slate-800 bg-slate-900/80 px-3.5 py-1.5 text-xs font-mono text-slate-300">
+                <span className="inline-block h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+                <span>Open to collaborate</span>
+                <span aria-hidden="true">·</span>
+                <span>Gopalganj, Bangladesh</span>
+                <span aria-hidden="true">·</span>
+                <span className="text-[#00f5d4]">{bdTime} BDT</span>
+              </div>
 
-                  <div className="space-y-2">
-                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-tight text-white leading-[1.08] text-balance">
-                      Kamrul Hasan
-                    </h1>
-
-                    {/* Unboxed tagline */}
-                    <p className="text-xs sm:text-sm text-slate-400">
-                      CSE Undergraduate <span aria-hidden="true">·</span> Competitive Programmer{' '}
-                      <span aria-hidden="true">·</span> Indie Game &amp; Software Developer
-                    </p>
-                  </div>
-                </div>
-
-                {/* Dynamic Typing Role Line */}
-                <div className="flex items-center gap-2.5 rounded-xl border border-slate-800/90 bg-[#0b0f19]/90 px-4 py-3">
-                  <Gamepad2 className="h-4 w-4 text-[#00f5d4] shrink-0" />
-                  <span className="text-xs font-mono text-slate-400 shrink-0">Active Role:</span>
-                  <span className="font-mono text-sm sm:text-base font-semibold text-[#00f5d4] min-w-0">
-                    {displayedRole}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-4 w-0.5 bg-[#00f5d4]"
+              {/* Adaptive Portrait + Big "Hi, I'm Kamrul." Headline */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                <div
+                  className={`relative w-32 sm:w-36 aspect-[4/3] shrink-0 overflow-hidden rounded-2xl border shadow-sm transition-colors ${
+                    theme === 'light'
+                      ? 'border-slate-200 bg-white'
+                      : 'border-white/10 bg-[#0d0d0f]'
+                  }`}
+                >
+                  <img
+                    src={theme === 'light' ? kamrulPortraitLightImg : kamrulPortraitImg}
+                    alt="Kamrul Hasan — CSE Student & Software Developer"
+                    className="h-full w-full object-cover object-center"
                   />
                 </div>
 
-                {/* Bio */}
-                <p className="text-slate-300 text-base leading-relaxed max-w-2xl">
-                  Passionate Computer Science student with a strong foundation in Data Structures,
-                  Algorithms, and problem-solving. Active competitive programmer who loves turning
-                  algorithmic logic into playable games, AI-powered space exploration tools, and
-                  practical software applications.
-                </p>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-white leading-[1.03] text-balance">
+                  Hi, I&apos;m
+                  <br />
+                  Kamrul Hasan.
+                </h1>
               </div>
 
-              {/* Hero CTAs & Direct Social Links */}
-              <div className="pt-8 space-y-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#00f5d4] px-5 py-2.5 text-sm font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-all whitespace-nowrap shrink-0"
-                  >
-                    <span>Explore Projects</span>
-                    <ChevronRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="#competitive"
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#7b2cbf]/70 bg-[#7b2cbf]/15 px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white hover:bg-[#7b2cbf]/25 hover:border-[#00f5d4]/60 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Trophy className="h-4 w-4 text-[#00f5d4]" />
-                    <span>Competitive Profiles</span>
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-700 hover:text-white transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <span>Contact Me</span>
-                  </a>
-                </div>
+              {/* Lead Statement */}
+              <p className="font-display text-xl sm:text-2xl font-medium text-slate-200 leading-snug max-w-xl">
+                I build 3D web games, AI tools, and practical fintech platforms.
+              </p>
 
-                {/* Hero Social Bar */}
-                <div className="flex flex-wrap items-center gap-4 border-t border-slate-800/80 pt-5 text-xs text-slate-400">
-                  <a
-                    href="https://github.com/kamrulhasan2005"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Github className="h-4 w-4" />
-                    <span>GitHub</span>
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href="https://www.linkedin.com/in/kamrul-hasan-a59877395"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Linkedin className="h-4 w-4" />
-                    <span>LinkedIn</span>
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href="https://youtube.com/@kamrulhasan-w3b"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Youtube className="h-4 w-4" />
-                    <span>YouTube</span>
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href="https://www.facebook.com/share/19rMKX3s9t/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Facebook className="h-4 w-4" />
-                    <span>Facebook</span>
-                  </a>
-                  <span aria-hidden="true">·</span>
-                  <a
-                    href="https://www.instagram.com/kamrul.hasan.2005?vrfl=OTR2b292MGZ5cDJ4"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    <Instagram className="h-4 w-4" />
-                    <span>Instagram</span>
-                  </a>
-                </div>
+              {/* Concise Bio */}
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl">
+                B.Sc. in CSE undergraduate at{' '}
+                <span className="text-slate-200 font-medium">
+                  Gopalganj Science and Technology University
+                </span>
+                . Competitive programmer turning Data Structures, Algorithms, and Three.js into
+                playable 3D racing games, NASA Space Apps mission planners, and offline-first web
+                apps.
+              </p>
+
+              {/* Dynamic Typing Active Role */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-slate-800/90 bg-[#0b0f19]/90 px-3.5 py-1.5 text-xs">
+                <Gamepad2 className="h-3.5 w-3.5 text-[#00f5d4] shrink-0" />
+                <span className="font-mono text-slate-400">Role:</span>
+                <span className="font-mono font-semibold text-[#00f5d4]">{displayedRole}</span>
+                <span aria-hidden="true" className="inline-block h-3.5 w-0.5 bg-[#00f5d4]" />
+              </div>
+
+              {/* Pill CTAs */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#00f5d4] px-6 py-3 text-sm font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-all whitespace-nowrap shrink-0"
+                >
+                  <span>See my work</span>
+                  <ChevronRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="#competitive"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/80 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                >
+                  <Trophy className="h-4 w-4 text-[#00f5d4]" />
+                  <span>Competitive Profiles</span>
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-medium text-slate-400 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Contact me</span>
+                </a>
+              </div>
+
+              {/* Clean Tech Ticker */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs font-mono text-slate-400">
+                {['C++', 'Python', 'React', 'Three.js', 'TypeScript'].map((tech) => (
+                  <span key={tech} className="inline-flex items-center gap-1.5">
+                    <span className="text-[#00f5d4]">▸</span>
+                    <span>{tech}</span>
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Right Column: Live Playable Apps & Developer Spotlight Card (No Code Blocks) */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/75 p-6 sm:p-7 space-y-6">
-              <div className="space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <div>
-                    <div className="text-xs font-mono text-[#00f5d4]">
-                      Interactive Launchpad
+            {/* Right Column: Cozy Warm-Lamp Developer Desk Scene + Quick Launch */}
+            <div className="lg:col-span-6 space-y-4">
+              <div
+                className={`relative overflow-hidden rounded-3xl border p-5 sm:p-7 transition-colors duration-300 ${
+                  theme === 'dark'
+                    ? 'border-white/10 bg-[#151518] shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
+                    : 'border-slate-200 bg-[#f1f3f8] shadow-[0_18px_45px_rgba(17,17,19,0.08)]'
+                }`}
+              >
+                {/* Warm Lamp Light Cone Glow (Active in Dark Mode; Soft Daylight in White Mode) */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                    theme === 'dark'
+                      ? 'bg-[radial-gradient(circle_at_24%_48%,rgba(244,184,96,0.38)_0%,rgba(244,184,96,0.14)_34%,transparent_66%)] opacity-100'
+                      : 'bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.9)_0%,transparent_65%)] opacity-100'
+                  }`}
+                />
+
+                {/* Top Wall Shelf with Books */}
+                <div className="relative z-10 flex justify-center mb-5">
+                  <div className="w-44">
+                    <div className="flex items-end gap-1 px-3">
+                      <span className="h-7 w-2.5 rounded-t-sm bg-blue-500/80" />
+                      <span className="h-8 w-2.5 rounded-t-sm bg-amber-400/85" />
+                      <span className="h-6 w-2.5 rounded-t-sm bg-emerald-500/75" />
                     </div>
-                    <h2 className="font-display text-lg font-bold text-white mt-0.5">
-                      Live Games &amp; Space Systems
-                    </h2>
+                    <div
+                      className={`h-1.5 w-full rounded-full ${
+                        theme === 'dark'
+                          ? 'bg-amber-800/70 shadow-[0_6px_14px_rgba(0,0,0,0.6)]'
+                          : 'bg-amber-700/40 shadow-sm'
+                      }`}
+                    />
                   </div>
-                  <Compass className="h-5 w-5 text-[#00f5d4]" />
                 </div>
 
-                {/* Quick Launch Cards */}
-                <div className="space-y-3">
-                  <a
-                    href="https://mars-walk.netlify.app"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
-                        MARSWALK — Mars Mission Planner
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
-                    </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      NASA Space Apps Challenge (Team Martian) · Interactive Mars GIS &amp; AI Assistant
-                    </p>
-                  </a>
+                {/* Desk Scene: Lamp + Monitor + Code + Sticky Notes */}
+                <div className="relative z-10 grid grid-cols-12 gap-3 items-end">
+                  {/* Left: Articulated Warm Desk Lamp & Stacked Books */}
+                  <div className="col-span-3 hidden sm:flex flex-col items-center justify-end space-y-3 pb-1">
+                    <svg
+                      viewBox="0 0 110 165"
+                      className="w-24 h-36 overflow-visible"
+                      aria-hidden="true"
+                    >
+                      {/* Light cone */}
+                      {theme === 'dark' && (
+                        <polygon
+                          points="58,48 8,158 106,158"
+                          fill="url(#lampCone)"
+                          opacity="0.55"
+                        />
+                      )}
+                      <defs>
+                        <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#f4b860" stopOpacity="0.85" />
+                          <stop offset="100%" stopColor="#f4b860" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      {/* Arm & Stand */}
+                      <path
+                        d="M28 156 L28 96 L52 46"
+                        fill="none"
+                        stroke={theme === 'dark' ? '#3f3f46' : '#64748b'}
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      {/* Base */}
+                      <ellipse
+                        cx="28"
+                        cy="157"
+                        rx="16"
+                        ry="4"
+                        fill={theme === 'dark' ? '#27272a' : '#475569'}
+                      />
+                      {/* Lamp Shade */}
+                      <path
+                        d="M38 42 L68 30 L76 52 L44 58 Z"
+                        fill={theme === 'dark' ? '#27272a' : '#334155'}
+                      />
+                      {/* Glowing Bulb */}
+                      <circle
+                        cx="60"
+                        cy="54"
+                        r="7"
+                        fill={theme === 'dark' ? '#fde68a' : '#fbbf24'}
+                      />
+                    </svg>
 
-                  <a
-                    href="https://aurix-commodity-calculator.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
-                        AURIX — Commodity Calculator
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
+                    {/* Stacked Books */}
+                    <div className="w-16 space-y-0.5">
+                      <div className="h-2.5 w-14 rounded-sm bg-amber-500/80 mx-auto" />
+                      <div className="h-3 w-16 rounded-sm bg-slate-700 dark:bg-zinc-700" />
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Live Gold/Silver/Oil · Bhori-Gram Converter · Stock, Receipts &amp; AI Assistant
-                    </p>
-                  </a>
+                  </div>
 
-                  <a
-                    href="https://racing-carx.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
-                        Racing-CarX — 3D Traffic Racer
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
-                    </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Three.js 3D Garage · 8-Car Championship · 6-Gear Web Audio · Gyro Controls
-                    </p>
-                  </a>
+                  {/* Right: Widescreen Monitor with Kamrul's Code & Sticky Notes */}
+                  <div className="col-span-12 sm:col-span-9 relative">
+                    {/* Sticky Note Top-Left */}
+                    <div
+                      aria-hidden="true"
+                      className="hidden sm:block absolute -top-2 -left-2 z-20 h-6 w-6 -rotate-6 rounded-[2px] bg-amber-300 shadow-md"
+                    />
+                    {/* Sticky Notes Right */}
+                    <div
+                      aria-hidden="true"
+                      className="hidden sm:block absolute top-6 -right-2 z-20 h-5 w-5 rotate-6 rounded-[2px] bg-amber-200 shadow-md"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="hidden sm:block absolute top-13 -right-2 z-20 h-5 w-5 -rotate-3 rounded-[2px] bg-rose-300 shadow-md"
+                    />
 
-                  <a
-                    href="https://kamrul-run.ai.studio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block rounded-xl border border-slate-800 bg-[#0b0f19]/90 p-4 hover:border-[#00f5d4]/60 transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-bold text-white group-hover:text-[#00f5d4] transition-colors">
-                        Kamrul Run — Endless Runner Game
-                      </span>
-                      <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#00f5d4] shrink-0" />
+                    {/* Monitor Bezel */}
+                    <div className="rounded-xl border-2 border-zinc-700/80 bg-[#0d1017] p-3 sm:p-4 shadow-2xl">
+                      {/* Editor Header */}
+                      <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 rounded-full bg-rose-400" />
+                          <span className="h-2 w-2 rounded-full bg-amber-400" />
+                          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                        </div>
+                        <span className="text-[10px] font-mono text-zinc-400">kamrul.ts</span>
+                        <span className="text-[10px] font-mono text-amber-300/80">TS</span>
+                      </div>
+
+                      {/* Syntax-Highlighted Real Engineer Profile Code */}
+                      <pre className="text-[11px] sm:text-xs font-mono leading-relaxed text-zinc-200 overflow-x-auto">
+                        <code>
+                          <span className="text-purple-400">const</span>{' '}
+                          <span className="text-sky-300">engineer</span>{' '}
+                          <span className="text-zinc-400">=</span> {'{\n'}
+                          {'  '}
+                          <span className="text-zinc-400">name:</span>{' '}
+                          <span className="text-amber-300">&quot;Kamrul Hasan&quot;</span>,{'\n'}
+                          {'  '}
+                          <span className="text-zinc-400">role:</span>{' '}
+                          <span className="text-amber-300">&quot;CSE &amp; 3D Web Dev&quot;</span>,{'\n'}
+                          {'  '}
+                          <span className="text-zinc-400">univ:</span>{' '}
+                          <span className="text-amber-300">&quot;Gopalganj S&amp;T Univ.&quot;</span>,{'\n'}
+                          {'  '}
+                          <span className="text-zinc-400">stack:</span> [
+                          <span className="text-emerald-300">&quot;C++&quot;</span>,{' '}
+                          <span className="text-emerald-300">&quot;React&quot;</span>,{' '}
+                          <span className="text-emerald-300">&quot;Three.js&quot;</span>],{'\n'}
+                          {'  '}
+                          <span className="text-zinc-400">shipped:</span> [
+                          <span className="text-sky-300">&quot;MARSWALK&quot;</span>,{' '}
+                          <span className="text-sky-300">&quot;AURIX&quot;</span>,{' '}
+                          <span className="text-sky-300">&quot;Racing-CarX&quot;</span>]{'\n'}
+                          {'}'};
+                        </code>
+                      </pre>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400">
-                      Fast-paced cyber endless runner arcade game · Play directly in browser
-                    </p>
-                  </a>
+
+                    {/* Monitor Neck & Stand */}
+                    <div className="mx-auto h-4 w-4 bg-zinc-700/90" />
+                    <div className="mx-auto h-1.5 w-20 rounded-full bg-zinc-700/90" />
+                  </div>
+                </div>
+
+                {/* Warm Illuminated Desk Surface + Keyboard, Mouse & Plant */}
+                <div
+                  className={`relative z-10 mt-3 rounded-xl border px-4 py-2.5 flex items-center justify-between ${
+                    theme === 'dark'
+                      ? 'border-amber-500/20 bg-gradient-to-r from-[#2c2217] via-[#1f1c19] to-[#1a1a1e]'
+                      : 'border-slate-200 bg-white'
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    {/* Minimal Keyboard & Mouse */}
+                    <div className="h-3 w-28 rounded-sm border border-white/10 bg-zinc-800/90 flex items-center gap-0.5 px-1">
+                      <span className="h-1 flex-1 rounded-[1px] bg-zinc-600/80" />
+                      <span className="h-1 w-4 rounded-[1px] bg-amber-400/70" />
+                    </div>
+                    <div className="h-3 w-4 rounded-full border border-white/10 bg-zinc-800/90" />
+                  </div>
+                  <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+                    <span>Gopalganj · Desk Setup</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Academic & Competitive Snapshot */}
-              <div className="rounded-xl border border-slate-800/90 bg-[#0b0f19]/90 p-4 space-y-2 text-xs">
-                <div className="text-slate-400 font-mono">Academic Journey</div>
-                <div className="text-slate-200 space-y-1">
-                  <div>
-                    <strong className="text-white">University:</strong> Gopalganj Science and Technology University (B.Sc. in CSE)
-                  </div>
-                  <div>
-                    <strong className="text-white">College:</strong> Notre Dame College, Dhaka (HSC)
-                  </div>
-                  <div>
-                    <strong className="text-white">School:</strong> Manikganj Govt. High School (SSC)
-                  </div>
-                </div>
+              {/* Quick Launch Pills Under Desk */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {[
+                  { name: 'MARSWALK', url: 'https://mars-walk.netlify.app' },
+                  { name: 'AURIX', url: 'https://aurix-commodity-calculator.vercel.app/' },
+                  { name: 'Racing-CarX', url: 'https://racing-carx.vercel.app/' },
+                  { name: 'Kamrul Run', url: 'https://kamrul-run.ai.studio' },
+                ].map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-1.5 rounded-xl border border-slate-800 bg-slate-900/80 px-3 py-2.5 text-xs font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-[#00f5d4] transition-colors"
+                  >
+                    <span className="truncate">{item.name}</span>
+                    <ExternalLink className="h-3 w-3 shrink-0 text-slate-400 group-hover:text-[#00f5d4]" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
