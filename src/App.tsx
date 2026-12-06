@@ -31,6 +31,8 @@ import {
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
+import heroDeskDarkImg from './assets/images/hero_desk_dark.jpg';
+import heroDeskLightImg from './assets/images/hero_desk_light.jpg';
 import racingCarXImg from './assets/images/project_racing_carx.jpg';
 import kamrulPortraitImg from './assets/images/kamrul_hasan_portrait.jpg';
 import kamrulPortraitLightImg from './assets/images/kamrul_hasan_portrait_light.jpg';
@@ -564,22 +566,13 @@ export default function App() {
       {/* Top Bar Contract: Signature Wordmark + Tour Pill + Nav + Theme/WhatsApp */}
       <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#0b0f19]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5">
-          {/* Zone 1: Handwritten Signature Wordmark + Tour Pill */}
-          <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="#top"
-              className="font-signature text-2xl sm:text-[1.75rem] font-bold tracking-normal text-white hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-            >
-              Kamrul Hasan
-            </a>
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-1 rounded-full bg-[#00f5d4] px-3 py-1 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors whitespace-nowrap shrink-0"
-            >
-              <Play className="h-2.5 w-2.5 fill-current" />
-              <span>Tour</span>
-            </a>
-          </div>
+          {/* Zone 1: Handwritten Signature Wordmark */}
+          <a
+            href="#top"
+            className="font-signature text-2xl sm:text-[1.75rem] font-bold tracking-normal text-white hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
+          >
+            Kamrul Hasan
+          </a>
 
           {/* Zone 2: 5 concise single-line navigation links */}
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
@@ -615,27 +608,58 @@ export default function App() {
             </a>
           </nav>
 
-          {/* Zone 3: Theme Toggle + Primary Action */}
+          {/* Zone 3: Theme Toggle (+ Hanging PULL cord below it) + Primary Action */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handlePullSwitch}
-              aria-label={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Lamp Mode'}
-              title={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Lamp Mode'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="h-3.5 w-3.5 text-[#00f5d4]" />
-                  <span>White</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="h-3.5 w-3.5 text-[#00f5d4]" />
-                  <span>Dark</span>
-                </>
-              )}
-            </button>
+            <div className="relative flex flex-col items-center">
+              <button
+                type="button"
+                onClick={handlePullSwitch}
+                aria-label={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Lamp Mode'}
+                title={theme === 'dark' ? 'Switch to White Mode' : 'Switch to Dark Lamp Mode'}
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#00f5d4]/60 hover:text-[#00f5d4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {theme === 'dark' ? (
+                  <>
+                    <Sun className="h-3.5 w-3.5 text-[#00f5d4]" />
+                    <span>White</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="h-3.5 w-3.5 text-[#00f5d4]" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
+
+              {/* Hanging PULL Light-Switch Cord directly under White/Dark button */}
+              <button
+                type="button"
+                onClick={handlePullSwitch}
+                aria-label="Pull cord to switch Dark and White mode"
+                title="Pull to toggle Dark / White mode"
+                className={`hidden sm:flex flex-col items-center absolute left-1/2 -translate-x-1/2 top-full z-30 group cursor-pointer focus:outline-none ${
+                  isPullingCord ? 'animate-pull-cord' : ''
+                }`}
+              >
+                <span
+                  className={`block w-[1.5px] h-7 transition-colors ${
+                    theme === 'dark'
+                      ? 'bg-zinc-500 group-hover:bg-amber-300'
+                      : 'bg-slate-400 group-hover:bg-amber-600'
+                  }`}
+                />
+                <span
+                  className={`block w-2.5 h-3.5 rounded-full border transition-all ${
+                    theme === 'dark'
+                      ? 'bg-[#f4b860] border-amber-200 shadow-[0_0_14px_rgba(244,184,96,0.8)]'
+                      : 'bg-slate-800 border-slate-600 shadow-sm'
+                  }`}
+                />
+                <span className="mt-0.5 text-[8px] font-mono tracking-widest text-slate-400 uppercase">
+                  PULL
+                </span>
+              </button>
+            </div>
             <a
               href="https://wa.me/8801733884766"
               target="_blank"
@@ -649,37 +673,9 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pt-8 pb-28 space-y-24">
+      <main className="mx-auto max-w-7xl px-6 pt-10 pb-28 space-y-24">
         {/* HERO SECTION (Warm-Lamp Studio Desk Layout) */}
         <section className="relative space-y-10">
-          {/* Interactive Hanging Light-Switch Pull Cord (Top Right) */}
-          <button
-            type="button"
-            onClick={handlePullSwitch}
-            aria-label="Pull light cord to toggle Dark and White mode"
-            title="Pull to switch Dark / White mode"
-            className={`hidden xl:flex flex-col items-center absolute -top-8 right-2 z-20 group cursor-pointer focus:outline-none ${
-              isPullingCord ? 'animate-pull-cord' : ''
-            }`}
-          >
-            <span
-              className={`block w-[1.5px] h-14 transition-colors ${
-                theme === 'dark'
-                  ? 'bg-zinc-600 group-hover:bg-amber-300'
-                  : 'bg-slate-300 group-hover:bg-amber-600'
-              }`}
-            />
-            <span
-              className={`block w-2.5 h-4 rounded-full border transition-all ${
-                theme === 'dark'
-                  ? 'bg-[#f4b860] border-amber-200 shadow-[0_0_16px_rgba(244,184,96,0.75)]'
-                  : 'bg-slate-800 border-slate-600 shadow-sm'
-              }`}
-            />
-            <span className="mt-1 text-[9px] font-mono tracking-widest text-slate-400 uppercase">
-              PULL
-            </span>
-          </button>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Column: Status Pill, Adaptive Portrait, Big Headline, Bio, Pill CTAs, Tech Line */}
@@ -776,191 +772,30 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Column: Cozy Warm-Lamp Developer Desk Scene + Quick Launch */}
+            {/* Right Column: Photorealistic Warm-Lamp Developer Desk + Quick Launch */}
             <div className="lg:col-span-6 space-y-4">
               <div
-                className={`relative overflow-hidden rounded-3xl border p-5 sm:p-7 transition-colors duration-300 ${
+                className={`relative overflow-hidden rounded-3xl border transition-colors duration-300 ${
                   theme === 'dark'
-                    ? 'border-white/10 bg-[#151518] shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
-                    : 'border-slate-200 bg-[#f1f3f8] shadow-[0_18px_45px_rgba(17,17,19,0.08)]'
+                    ? 'border-white/10 bg-[#111113] shadow-[0_24px_60px_rgba(0,0,0,0.65)]'
+                    : 'border-slate-200 bg-white shadow-[0_18px_45px_rgba(17,17,19,0.08)]'
                 }`}
               >
-                {/* Warm Lamp Light Cone Glow (Active in Dark Mode; Soft Daylight in White Mode) */}
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={theme === 'dark' ? heroDeskDarkImg : heroDeskLightImg}
+                    alt="Kamrul Hasan — Developer Desk Setup"
+                    className="h-full w-full object-cover object-center transition-opacity duration-300"
+                  />
+                </div>
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${
+                  className={`pointer-events-none absolute inset-0 ${
                     theme === 'dark'
-                      ? 'bg-[radial-gradient(circle_at_24%_48%,rgba(244,184,96,0.38)_0%,rgba(244,184,96,0.14)_34%,transparent_66%)] opacity-100'
-                      : 'bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.9)_0%,transparent_65%)] opacity-100'
+                      ? 'bg-gradient-to-r from-[#111113]/55 via-transparent to-transparent'
+                      : 'bg-gradient-to-t from-slate-900/10 via-transparent to-transparent'
                   }`}
                 />
-
-                {/* Top Wall Shelf with Books */}
-                <div className="relative z-10 flex justify-center mb-5">
-                  <div className="w-44">
-                    <div className="flex items-end gap-1 px-3">
-                      <span className="h-7 w-2.5 rounded-t-sm bg-blue-500/80" />
-                      <span className="h-8 w-2.5 rounded-t-sm bg-amber-400/85" />
-                      <span className="h-6 w-2.5 rounded-t-sm bg-emerald-500/75" />
-                    </div>
-                    <div
-                      className={`h-1.5 w-full rounded-full ${
-                        theme === 'dark'
-                          ? 'bg-amber-800/70 shadow-[0_6px_14px_rgba(0,0,0,0.6)]'
-                          : 'bg-amber-700/40 shadow-sm'
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                {/* Desk Scene: Lamp + Monitor + Code + Sticky Notes */}
-                <div className="relative z-10 grid grid-cols-12 gap-3 items-end">
-                  {/* Left: Articulated Warm Desk Lamp & Stacked Books */}
-                  <div className="col-span-3 hidden sm:flex flex-col items-center justify-end space-y-3 pb-1">
-                    <svg
-                      viewBox="0 0 110 165"
-                      className="w-24 h-36 overflow-visible"
-                      aria-hidden="true"
-                    >
-                      {/* Light cone */}
-                      {theme === 'dark' && (
-                        <polygon
-                          points="58,48 8,158 106,158"
-                          fill="url(#lampCone)"
-                          opacity="0.55"
-                        />
-                      )}
-                      <defs>
-                        <linearGradient id="lampCone" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#f4b860" stopOpacity="0.85" />
-                          <stop offset="100%" stopColor="#f4b860" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      {/* Arm & Stand */}
-                      <path
-                        d="M28 156 L28 96 L52 46"
-                        fill="none"
-                        stroke={theme === 'dark' ? '#3f3f46' : '#64748b'}
-                        strokeWidth="5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      {/* Base */}
-                      <ellipse
-                        cx="28"
-                        cy="157"
-                        rx="16"
-                        ry="4"
-                        fill={theme === 'dark' ? '#27272a' : '#475569'}
-                      />
-                      {/* Lamp Shade */}
-                      <path
-                        d="M38 42 L68 30 L76 52 L44 58 Z"
-                        fill={theme === 'dark' ? '#27272a' : '#334155'}
-                      />
-                      {/* Glowing Bulb */}
-                      <circle
-                        cx="60"
-                        cy="54"
-                        r="7"
-                        fill={theme === 'dark' ? '#fde68a' : '#fbbf24'}
-                      />
-                    </svg>
-
-                    {/* Stacked Books */}
-                    <div className="w-16 space-y-0.5">
-                      <div className="h-2.5 w-14 rounded-sm bg-amber-500/80 mx-auto" />
-                      <div className="h-3 w-16 rounded-sm bg-slate-700 dark:bg-zinc-700" />
-                    </div>
-                  </div>
-
-                  {/* Right: Widescreen Monitor with Kamrul's Code & Sticky Notes */}
-                  <div className="col-span-12 sm:col-span-9 relative">
-                    {/* Sticky Note Top-Left */}
-                    <div
-                      aria-hidden="true"
-                      className="hidden sm:block absolute -top-2 -left-2 z-20 h-6 w-6 -rotate-6 rounded-[2px] bg-amber-300 shadow-md"
-                    />
-                    {/* Sticky Notes Right */}
-                    <div
-                      aria-hidden="true"
-                      className="hidden sm:block absolute top-6 -right-2 z-20 h-5 w-5 rotate-6 rounded-[2px] bg-amber-200 shadow-md"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="hidden sm:block absolute top-13 -right-2 z-20 h-5 w-5 -rotate-3 rounded-[2px] bg-rose-300 shadow-md"
-                    />
-
-                    {/* Monitor Bezel */}
-                    <div className="rounded-xl border-2 border-zinc-700/80 bg-[#0d1017] p-3 sm:p-4 shadow-2xl">
-                      {/* Editor Header */}
-                      <div className="flex items-center justify-between border-b border-white/10 pb-2 mb-2.5">
-                        <div className="flex items-center gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-rose-400" />
-                          <span className="h-2 w-2 rounded-full bg-amber-400" />
-                          <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                        </div>
-                        <span className="text-[10px] font-mono text-zinc-400">kamrul.ts</span>
-                        <span className="text-[10px] font-mono text-amber-300/80">TS</span>
-                      </div>
-
-                      {/* Syntax-Highlighted Real Engineer Profile Code */}
-                      <pre className="text-[11px] sm:text-xs font-mono leading-relaxed text-zinc-200 overflow-x-auto">
-                        <code>
-                          <span className="text-purple-400">const</span>{' '}
-                          <span className="text-sky-300">engineer</span>{' '}
-                          <span className="text-zinc-400">=</span> {'{\n'}
-                          {'  '}
-                          <span className="text-zinc-400">name:</span>{' '}
-                          <span className="text-amber-300">&quot;Kamrul Hasan&quot;</span>,{'\n'}
-                          {'  '}
-                          <span className="text-zinc-400">role:</span>{' '}
-                          <span className="text-amber-300">&quot;CSE &amp; 3D Web Dev&quot;</span>,{'\n'}
-                          {'  '}
-                          <span className="text-zinc-400">univ:</span>{' '}
-                          <span className="text-amber-300">&quot;Gopalganj S&amp;T Univ.&quot;</span>,{'\n'}
-                          {'  '}
-                          <span className="text-zinc-400">stack:</span> [
-                          <span className="text-emerald-300">&quot;C++&quot;</span>,{' '}
-                          <span className="text-emerald-300">&quot;React&quot;</span>,{' '}
-                          <span className="text-emerald-300">&quot;Three.js&quot;</span>],{'\n'}
-                          {'  '}
-                          <span className="text-zinc-400">shipped:</span> [
-                          <span className="text-sky-300">&quot;MARSWALK&quot;</span>,{' '}
-                          <span className="text-sky-300">&quot;AURIX&quot;</span>,{' '}
-                          <span className="text-sky-300">&quot;Racing-CarX&quot;</span>]{'\n'}
-                          {'}'};
-                        </code>
-                      </pre>
-                    </div>
-
-                    {/* Monitor Neck & Stand */}
-                    <div className="mx-auto h-4 w-4 bg-zinc-700/90" />
-                    <div className="mx-auto h-1.5 w-20 rounded-full bg-zinc-700/90" />
-                  </div>
-                </div>
-
-                {/* Warm Illuminated Desk Surface + Keyboard, Mouse & Plant */}
-                <div
-                  className={`relative z-10 mt-3 rounded-xl border px-4 py-2.5 flex items-center justify-between ${
-                    theme === 'dark'
-                      ? 'border-amber-500/20 bg-gradient-to-r from-[#2c2217] via-[#1f1c19] to-[#1a1a1e]'
-                      : 'border-slate-200 bg-white'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    {/* Minimal Keyboard & Mouse */}
-                    <div className="h-3 w-28 rounded-sm border border-white/10 bg-zinc-800/90 flex items-center gap-0.5 px-1">
-                      <span className="h-1 flex-1 rounded-[1px] bg-zinc-600/80" />
-                      <span className="h-1 w-4 rounded-[1px] bg-amber-400/70" />
-                    </div>
-                    <div className="h-3 w-4 rounded-full border border-white/10 bg-zinc-800/90" />
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px] font-mono text-slate-400">
-                    <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
-                    <span>Gopalganj · Desk Setup</span>
-                  </div>
-                </div>
               </div>
 
               {/* Quick Launch Pills Under Desk */}
@@ -1074,10 +909,8 @@ export default function App() {
                 role="tab"
                 aria-selected={projectFilter === 'all'}
                 onClick={() => setProjectFilter('all')}
-                className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                  projectFilter === 'all'
-                    ? 'bg-[#00f5d4] text-[#0b0f19]'
-                    : 'text-slate-300 hover:text-white'
+                className={`px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 ${
+                  projectFilter === 'all' ? 'filter-tab-active' : 'filter-tab-idle'
                 }`}
               >
                 All ({PROJECTS.length})
@@ -1087,10 +920,8 @@ export default function App() {
                 role="tab"
                 aria-selected={projectFilter === 'games'}
                 onClick={() => setProjectFilter('games')}
-                className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                  projectFilter === 'games'
-                    ? 'bg-[#00f5d4] text-[#0b0f19]'
-                    : 'text-slate-300 hover:text-white'
+                className={`px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 ${
+                  projectFilter === 'games' ? 'filter-tab-active' : 'filter-tab-idle'
                 }`}
               >
                 Games ({PROJECTS.filter((p) => p.filterCategory === 'games').length})
@@ -1100,10 +931,8 @@ export default function App() {
                 role="tab"
                 aria-selected={projectFilter === 'web'}
                 onClick={() => setProjectFilter('web')}
-                className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                  projectFilter === 'web'
-                    ? 'bg-[#00f5d4] text-[#0b0f19]'
-                    : 'text-slate-300 hover:text-white'
+                className={`px-3.5 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 ${
+                  projectFilter === 'web' ? 'filter-tab-active' : 'filter-tab-idle'
                 }`}
               >
                 Web &amp; Apps ({PROJECTS.filter((p) => p.filterCategory === 'web').length})
@@ -1342,10 +1171,8 @@ export default function App() {
                   key={group}
                   type="button"
                   onClick={() => setSkillCategoryFilter(group)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                    skillCategoryFilter === group
-                      ? 'bg-[#00f5d4] text-[#0b0f19] font-semibold'
-                      : 'text-slate-300 hover:text-white'
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 ${
+                    skillCategoryFilter === group ? 'filter-tab-active' : 'filter-tab-idle'
                   }`}
                 >
                   {group}

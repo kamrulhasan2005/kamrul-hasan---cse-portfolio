@@ -339,3 +339,56 @@ html.light .theme-image-overlay {
 .animate-pull-cord {
   animation: pullCord 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Interactive Filter Tabs (Projects & Skills) */
+.filter-tab-active {
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+html.dark .filter-tab-active {
+  background-color: #f4b860 !important;
+  color: #111113 !important;
+  box-shadow: 0 2px 12px rgba(244, 184, 96, 0.25);
+}
+
+html.light .filter-tab-active {
+  background-color: #111113 !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(17, 17, 19, 0.16);
+}
+
+.filter-tab-idle {
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+html.dark .filter-tab-idle {
+  background-color: transparent !important;
+  color: #d4d4d8 !important;
+}
+
+html.dark .filter-tab-idle:hover,
+html.dark .filter-tab-idle:active,
+html.dark .filter-tab-idle:focus-visible {
+  background-color: rgba(244, 184, 96, 0.18) !important;
+  color: #f4b860 !important;
+}
+
+html.light .filter-tab-idle {
+  background-color: transparent !important;
+  color: #4b5563 !important;
+}
+
+html.light .filter-tab-idle:hover,
+html.light .filter-tab-idle:active,
+html.light .filter-tab-idle:focus-visible {
+  background-color: rgba(17, 17, 19, 0.08) !important;
+  color: #111113 !important;
+}
+
+.filter-tab-active:active,
+.filter-tab-idle:active {
+  transform: scale(0.97);
+}
+
