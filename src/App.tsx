@@ -60,6 +60,12 @@ import algoblusterGroupImg from './assets/images/algobluster_cse_fest_group.jpg'
 import algoblusterLab1Img from './assets/images/algobluster_contest_lab_1.jpg';
 import algoblusterLab2Img from './assets/images/algobluster_contest_lab_2.jpg';
 import algoblusterLab3Img from './assets/images/algobluster_contest_lab_3.jpg';
+import nasaCertImg from './assets/images/nasa_space_apps_2026_certificate.jpg';
+
+const MARSWALK_GALLERY = [
+  { src: marswalkImg, label: 'MARSWALK — Interactive Mars Mission Planner' },
+  { src: nasaCertImg, label: 'NASA Space Apps 2026 — Galactic Problem Solver Certificate' },
+];
 
 const ALGOBLUSTER_GALLERY = [
   { src: algoblusterStageImg, label: 'Award Ceremony · CSE Fest 2026' },
@@ -129,25 +135,35 @@ interface ProjectItem {
 const PROJECTS: ProjectItem[] = [
   {
     id: 'marswalk',
-    title: 'MARSWALK — Intelligent Mars Mission Planner',
-    subtitle: 'Team Martian · NASA Space Apps Challenge',
-    categoryLabel: 'NASA Space Apps · AI & Web Platform',
+    title: 'MARSWALK — Intelligent Mars Mission Planning System',
+    subtitle: 'Team The Martians · 2026 NASA Space Apps Challenge',
+    categoryLabel: 'NASA Space Apps 2026 · AI & GIS Web Platform',
     filterCategory: 'web',
-    tagline: 'Plan the walk, Discover the unknown.',
+    tagline: 'Plan the Walk. Discover the Unknown.',
     description:
-      'An interactive Mars exploration and mission route-planning system designed for future astronauts. Combines NASA mission data (Curiosity, Perseverance, Mars Odyssey, Mars Orbiter) with an AI Mission Assistant. Features an interactive Mars map with toggleable layers (terrain elevation, rover tracks, geological features, hazards) and smart route comparison (Shortest, Safest, and Science-Optimized routes).',
+      'An intelligent Mars mission-planning platform built by Team The Martians for the 2026 NASA Space Apps Challenge to support safer, smarter, and more efficient human exploration. Integrates NASA Planetary Data System (PDS) orbital imagery, terrain elevation, rover observations, and environmental telemetry into an interactive Mars GIS map with hazard analysis, science-target detection, mission scoring, and an AI-powered mission assistant.',
     highlights: [
-      'Multi-mission NASA dataset integration covering Curiosity, Perseverance, Mars Odyssey, and Mars Orbiter telemetry',
-      'Interactive Martian cartography with toggleable terrain elevation, rover tracks, geological landmarks, and hazard zones',
-      'Three-mode route optimization engine comparing Shortest, Safest, and Science-Optimized EVA traversal paths',
+      'Three-Objective Route Planner: Compares Route A (Shortest Route), Route B (Safest Route avoiding steep terrain/hazards), and Route C (Science-Optimized Route targeting high-value landmarks) using distance, elevation, difficulty, hazard exposure, and scientific value',
+      'NASA Planetary Data System (PDS) Integration: Combines orbital imagery, rover observations, environmental telemetry, and toggleable GIS layers on an interactive Mars surface map',
+      'AI Mission Assistant & Scoring System: Explains route trade-offs, potential astronaut risks, and scientific opportunities alongside a mission scoring engine built with Antigravity',
     ],
-    techMeta: 'NASA Open Data · Interactive GIS Mapping · AI Mission Assistant · Route Optimization',
+    techMeta:
+      'NASA PDS Open Data · Interactive Mars GIS · 3-Route Optimizer · AI Mission Assistant · Antigravity',
+    techBadges: [
+      'NASA PDS Open Data',
+      'Interactive Mars GIS',
+      'AI Mission Assistant',
+      '3-Route Optimization',
+      'Mission Scoring',
+      'Antigravity',
+    ],
     image: PROJECT_IMAGES.marswalk,
-    liveUrl: 'https://mars-walk.netlify.app',
-    liveLabel: 'Launch Live Demo',
-    githubUrl: 'https://github.com/kamrulhasan2005/MARS-WALK.git',
-    videoUrl: 'https://www.youtube.com/watch?v=JXl74cluCks',
-    youtubeEmbedUrl: 'https://www.youtube.com/embed/JXl74cluCks',
+    gallery: MARSWALK_GALLERY,
+    liveUrl: 'https://silver-lebkuchen-3ebe8c.netlify.app/',
+    liveLabel: 'Launch Live App',
+    githubUrl: 'https://github.com/kamrulhasan2005/MARS-WALK',
+    videoUrl: 'https://youtu.be/e8fkC3L7C6I?si=xzccYtc9MGcQZs7_',
+    youtubeEmbedUrl: 'https://www.youtube.com/embed/e8fkC3L7C6I',
     featuredWide: true,
   },
   {
@@ -469,6 +485,7 @@ export default function App() {
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [activeAlgoPhoto, setActiveAlgoPhoto] = useState(0);
   const [algoLightboxOpen, setAlgoLightboxOpen] = useState(false);
+  const [nasaCertOpen, setNasaCertOpen] = useState(false);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   const openProjectModal = (project: ProjectItem) => {
@@ -541,6 +558,7 @@ export default function App() {
         setActiveVideoModal(false);
         setSelectedProjectModal(null);
         setAlgoLightboxOpen(false);
+        setNasaCertOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -821,7 +839,7 @@ export default function App() {
               {/* Quick Launch Pills Under Desk */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
-                  { name: 'MARSWALK', url: 'https://mars-walk.netlify.app' },
+                  { name: 'MARSWALK', url: 'https://silver-lebkuchen-3ebe8c.netlify.app/' },
                   { name: 'AURIX', url: 'https://aurix-commodity-calculator.vercel.app/' },
                   { name: 'Racing-CarX', url: 'https://racing-carx.vercel.app/' },
                   { name: 'Kamrul Run', url: 'https://kamrul-run.ai.studio' },
@@ -892,10 +910,10 @@ export default function App() {
             >
               <div className="text-xs text-slate-400">Contests &amp; Community</div>
               <div className="mt-1 font-display text-2xl font-bold text-[#00f5d4]">
-                AlgoBluster · Martian
+                AlgoBluster · The Martians
               </div>
               <div className="mt-1 text-xs text-slate-400 group-hover:text-slate-200 transition-colors">
-                Most Emerging Team · NASA Space Apps · Local Guide
+                Most Emerging Team · Galactic Problem Solver · Local Guide
               </div>
             </a>
           </div>
@@ -1552,22 +1570,72 @@ export default function App() {
 
           {/* Hackathons & Community Leadership Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/45 p-6 flex items-start gap-4">
-              <div className="rounded-xl bg-[#00f5d4]/10 border border-[#00f5d4]/30 p-3 text-[#00f5d4] shrink-0">
-                <Award className="h-6 w-6" />
-              </div>
-              <div className="space-y-1.5">
-                <div className="text-xs font-mono text-[#00f5d4]">
-                  International Space Hackathon · Team Martian
+            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/45 p-6 flex flex-col justify-between gap-4">
+              <div className="flex flex-col sm:flex-row items-start gap-4">
+                <button
+                  type="button"
+                  onClick={() => setNasaCertOpen(true)}
+                  className="group relative w-full sm:w-40 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-950 cursor-pointer"
+                  title="Click to view full NASA Certificate"
+                >
+                  <img
+                    src={nasaCertImg}
+                    alt="2026 NASA Space Apps Challenge — Galactic Problem Solver Certificate"
+                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                  />
+                  <span className="keep-white absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[10px] text-white">
+                    Zoom
+                  </span>
+                </button>
+                <div className="space-y-1.5">
+                  <div className="text-xs font-mono text-[#00f5d4]">
+                    2026 NASA Space Apps Challenge · November 14–15, 2026
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-white">
+                    Galactic Problem Solver — Team The Martians
+                  </h3>
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Awarded the official <strong className="text-white">Galactic Problem Solver</strong>{' '}
+                    certificate for engineering <strong className="text-white">MARSWALK</strong> — an
+                    intelligent Mars mission-planning platform integrating{' '}
+                    <a
+                      href="https://pds.nasa.gov/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#00f5d4] hover:underline"
+                    >
+                      NASA PDS
+                    </a>{' '}
+                    data, hazard analysis, and 3-route optimization.
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-bold text-white">
-                  NASA Space Apps Challenge Bangladesh Network
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Participant with <strong className="text-white">Team Martian</strong>, engineering{' '}
-                  <strong className="text-white">MARSWALK</strong> — an AI-assisted Mars mission
-                  route planner integrating NASA rover and orbiter datasets.
-                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-800/80">
+                <button
+                  type="button"
+                  onClick={() => setNasaCertOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#00f5d4] px-3.5 py-1.5 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors cursor-pointer"
+                >
+                  <Award className="h-3.5 w-3.5" />
+                  <span>View Certificate</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideoModal(true)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/25 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#7b2cbf]/40 transition-colors cursor-pointer"
+                >
+                  <Play className="h-3.5 w-3.5 text-[#00f5d4]" />
+                  <span>Watch Demo</span>
+                </button>
+                <a
+                  href="https://silver-lebkuchen-3ebe8c.netlify.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:border-[#00f5d4]/50"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  <span>Live App</span>
+                </a>
               </div>
             </div>
 
@@ -2139,10 +2207,10 @@ export default function App() {
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div>
                 <div className="text-xs font-mono text-[#00f5d4]">
-                  NASA Space Apps Challenge · Team Martian
+                  2026 NASA Space Apps Challenge · Team The Martians
                 </div>
                 <h3 className="font-display text-lg font-bold text-white">
-                  MARSWALK — Official Pitch Video
+                  MARSWALK — Official Project Demonstration
                 </h3>
               </div>
               <button
@@ -2156,7 +2224,7 @@ export default function App() {
 
             <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-800 bg-black">
               <iframe
-                src="https://www.youtube.com/embed/JXl74cluCks"
+                src="https://www.youtube.com/embed/e8fkC3L7C6I"
                 title="MARSWALK Pitch Video"
                 className="h-full w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -2165,9 +2233,9 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-slate-400">
-              <span>“Plan the walk, Discover the unknown.”</span>
+              <span>“Plan the Walk. Discover the Unknown.”</span>
               <a
-                href="https://www.youtube.com/watch?v=JXl74cluCks"
+                href="https://youtu.be/e8fkC3L7C6I?si=xzccYtc9MGcQZs7_"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-[#00f5d4] hover:underline font-medium"
@@ -2369,6 +2437,61 @@ export default function App() {
                   {photo.label}
                 </button>
               ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* NASA SPACE APPS 2026 CERTIFICATE LIGHTBOX MODAL */}
+      {nasaCertOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="2026 NASA Space Apps Challenge — Galactic Problem Solver Certificate"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setNasaCertOpen(false)}
+        >
+          <div
+            className="theme-dark-modal w-full max-w-3xl rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-3">
+              <div>
+                <div className="text-xs font-mono text-[#00f5d4]">
+                  2026 NASA Space Apps Challenge · November 14–15, 2026
+                </div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white mt-0.5">
+                  Galactic Problem Solver — Kamrul Hasan (Team The Martians)
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNasaCertOpen(false)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center">
+              <img
+                src={nasaCertImg}
+                alt="2026 NASA Space Apps Challenge Galactic Problem Solver Certificate"
+                className="max-h-[68vh] w-full object-contain"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+              <span>Signed by Marc Kuchner, Program Scientist, NASA Space Apps Challenge</span>
+              <a
+                href="https://silver-lebkuchen-3ebe8c.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-[#00f5d4] hover:underline font-medium"
+              >
+                <span>Open MARSWALK Live App</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
           </div>
         </div>
