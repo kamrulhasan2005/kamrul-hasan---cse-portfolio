@@ -67,6 +67,11 @@ const MARSWALK_GALLERY = [
   { src: nasaCertImg, label: 'NASA Space Apps 2026 — Galactic Problem Solver Certificate' },
 ];
 
+const NASA_SPOTLIGHT_GALLERY = [
+  { src: nasaCertImg, label: 'Galactic Problem Solver Certificate · Nov 14–15, 2026' },
+  { src: marswalkImg, label: 'MARSWALK · Intelligent Mars Mission Planner' },
+];
+
 const ALGOBLUSTER_GALLERY = [
   { src: algoblusterStageImg, label: 'Award Ceremony · CSE Fest 2026' },
   { src: algoblusterCertImg, label: 'Certificate of Achievement' },
@@ -485,6 +490,7 @@ export default function App() {
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [activeAlgoPhoto, setActiveAlgoPhoto] = useState(0);
   const [algoLightboxOpen, setAlgoLightboxOpen] = useState(false);
+  const [activeNasaPhoto, setActiveNasaPhoto] = useState(0);
   const [nasaCertOpen, setNasaCertOpen] = useState(false);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
@@ -1568,93 +1574,193 @@ export default function App() {
             </div>
           </div>
 
-          {/* Hackathons & Community Leadership Row */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/45 p-6 flex flex-col justify-between gap-4">
-              <div className="flex flex-col sm:flex-row items-start gap-4">
+          {/* 2026 NASA Space Apps Challenge — Galactic Problem Solver Spotlight (Full-Width like AlgoBluster) */}
+          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
+              {/* Left 5 Cols: Large Certificate & MARSWALK Viewer */}
+              <div className="lg:col-span-5 bg-[#0b0f19] p-4 sm:p-5 flex flex-col justify-between gap-3 border-b lg:border-b-0 lg:border-r border-slate-800/80">
                 <button
                   type="button"
                   onClick={() => setNasaCertOpen(true)}
-                  className="group relative w-full sm:w-40 aspect-[4/3] shrink-0 overflow-hidden rounded-xl border border-slate-700/80 bg-slate-950 cursor-pointer"
-                  title="Click to view full NASA Certificate"
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-800/90 bg-slate-950 cursor-pointer text-left"
                 >
                   <img
-                    src={nasaCertImg}
-                    alt="2026 NASA Space Apps Challenge — Galactic Problem Solver Certificate"
-                    className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
+                    src={NASA_SPOTLIGHT_GALLERY[activeNasaPhoto].src}
+                    alt={NASA_SPOTLIGHT_GALLERY[activeNasaPhoto].label}
+                    className="h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.02]"
                   />
-                  <span className="keep-white absolute bottom-1.5 right-1.5 rounded bg-black/70 px-1.5 py-0.5 font-mono text-[10px] text-white">
-                    Zoom
-                  </span>
-                </button>
-                <div className="space-y-1.5">
-                  <div className="text-xs font-mono text-[#00f5d4]">
-                    2026 NASA Space Apps Challenge · November 14–15, 2026
+                  <div className="theme-image-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="keep-white absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs text-white">
+                    <span className="font-medium truncate">
+                      {NASA_SPOTLIGHT_GALLERY[activeNasaPhoto].label}
+                    </span>
+                    <span className="rounded-md bg-black/60 px-2 py-0.5 font-mono text-[10px] shrink-0">
+                      {activeNasaPhoto + 1}/{NASA_SPOTLIGHT_GALLERY.length} · Zoom
+                    </span>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-white">
-                    Galactic Problem Solver — Team The Martians
-                  </h3>
+                </button>
+
+                <div className="grid grid-cols-2 gap-2">
+                  {NASA_SPOTLIGHT_GALLERY.map((photo, idx) => (
+                    <button
+                      key={photo.label}
+                      type="button"
+                      onClick={() => setActiveNasaPhoto(idx)}
+                      className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition-all cursor-pointer ${
+                        activeNasaPhoto === idx
+                          ? 'border-[#00f5d4] bg-slate-900 ring-1 ring-[#00f5d4]/40'
+                          : 'border-slate-800 bg-slate-950/60 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.label}
+                        className="h-10 w-14 rounded object-cover shrink-0"
+                      />
+                      <span className="text-[11px] font-medium text-slate-200 line-clamp-2">
+                        {idx === 0 ? 'NASA Certificate' : 'MARSWALK App'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right 7 Cols: NASA Space Apps Honor, Metrics & Story */}
+              <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                    <span className="text-[#00f5d4]">
+                      2026 NASA Space Apps Challenge · International Space Hackathon
+                    </span>
+                    <span className="text-slate-500" aria-hidden="true">·</span>
+                    <span className="text-slate-400">November 14–15, 2026</span>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="rounded-xl bg-[#00f5d4]/10 border border-[#00f5d4]/30 p-3 text-[#00f5d4] shrink-0">
+                      <Award className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                        Galactic Problem Solver — Team The Martians
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        Project: MARSWALK (Intelligent Mars Mission Planning System) · Certified by
+                        Marc Kuchner, Program Scientist
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Key Achievement Metrics */}
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Official Title</div>
+                      <div className="mt-0.5 font-display text-sm sm:text-base font-bold text-[#00f5d4]">
+                        Galactic Solver
+                      </div>
+                      <div className="text-[11px] text-slate-400">NASA Space Apps 2026</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Team Name</div>
+                      <div className="mt-0.5 font-display text-sm sm:text-base font-bold text-white">
+                        The Martians
+                      </div>
+                      <div className="text-[11px] text-slate-400">Planetary Navigation</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Route Engine</div>
+                      <div className="mt-0.5 font-mono text-sm sm:text-base font-bold text-[#00f5d4]">
+                        3 EVA Paths
+                      </div>
+                      <div className="text-[11px] text-slate-400">Shortest · Safest · Science</div>
+                    </div>
+                  </div>
+
                   <p className="text-sm text-slate-300 leading-relaxed">
-                    Awarded the official <strong className="text-white">Galactic Problem Solver</strong>{' '}
-                    certificate for engineering <strong className="text-white">MARSWALK</strong> — an
-                    intelligent Mars mission-planning platform integrating{' '}
+                    Awarded the official{' '}
+                    <strong className="text-white">Galactic Problem Solver</strong> certificate at
+                    the <strong className="text-white">2026 NASA Space Apps Challenge</strong> for
+                    engineering <strong className="text-white">MARSWALK</strong> — an intelligent
+                    Mars mission-planning platform built with{' '}
+                    <strong className="text-white">Team The Martians</strong> to support safer,
+                    smarter, and more efficient human exploration of the Red Planet.
+                  </p>
+
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Integrates{' '}
                     <a
                       href="https://pds.nasa.gov/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#00f5d4] hover:underline"
+                      className="text-[#00f5d4] hover:underline font-medium"
                     >
-                      NASA PDS
+                      NASA Planetary Data System (PDS)
                     </a>{' '}
-                    data, hazard analysis, and 3-route optimization.
+                    orbital imagery, rover telemetry, GIS hazard layers, science-target detection,
+                    and an AI Mission Assistant evaluating Route A (Shortest), Route B (Safest),
+                    and Route C (Science-Optimized).
                   </p>
                 </div>
-              </div>
-              <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-800/80">
-                <button
-                  type="button"
-                  onClick={() => setNasaCertOpen(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#00f5d4] px-3.5 py-1.5 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors cursor-pointer"
-                >
-                  <Award className="h-3.5 w-3.5" />
-                  <span>View Certificate</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveVideoModal(true)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/25 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#7b2cbf]/40 transition-colors cursor-pointer"
-                >
-                  <Play className="h-3.5 w-3.5 text-[#00f5d4]" />
-                  <span>Watch Demo</span>
-                </button>
-                <a
-                  href="https://silver-lebkuchen-3ebe8c.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3.5 py-1.5 text-xs font-medium text-slate-200 hover:border-[#00f5d4]/50"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  <span>Live App</span>
-                </a>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+                  <button
+                    type="button"
+                    onClick={() => setNasaCertOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#00f5d4] px-4 py-2 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Award className="h-3.5 w-3.5" />
+                    <span>View NASA Certificate</span>
+                  </button>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideoModal(true)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#7b2cbf] bg-[#7b2cbf]/25 px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#7b2cbf]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    >
+                      <Play className="h-3.5 w-3.5 text-[#00f5d4]" />
+                      <span>Watch Demo</span>
+                    </button>
+                    <a
+                      href="https://silver-lebkuchen-3ebe8c.netlify.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-[#00f5d4]/50 whitespace-nowrap shrink-0"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      <span>Live MARSWALK</span>
+                    </a>
+                    <a
+                      href="https://github.com/kamrulhasan2005/MARS-WALK"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3.5 py-2 text-xs font-medium text-slate-200 hover:border-[#00f5d4]/50 whitespace-nowrap shrink-0"
+                    >
+                      <Github className="h-3.5 w-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
 
-            <div className="rounded-2xl border border-slate-800/80 bg-slate-900/45 p-6 flex items-start gap-4">
-              <div className="rounded-xl bg-[#7b2cbf]/20 border border-[#7b2cbf]/50 p-3 text-[#00f5d4] shrink-0">
-                <MapPin className="h-6 w-6" />
+          {/* Community Leadership Card */}
+          <div className="rounded-2xl border border-slate-800/80 bg-slate-900/45 p-6 flex items-start gap-4">
+            <div className="rounded-xl bg-[#7b2cbf]/20 border border-[#7b2cbf]/50 p-3 text-[#00f5d4] shrink-0">
+              <MapPin className="h-6 w-6" />
+            </div>
+            <div className="space-y-1.5">
+              <div className="text-xs font-mono text-[#00f5d4]">
+                Civic Mapping &amp; Open Contribution
               </div>
-              <div className="space-y-1.5">
-                <div className="text-xs font-mono text-[#00f5d4]">
-                  Civic Mapping &amp; Open Contribution
-                </div>
-                <h3 className="font-display text-lg font-bold text-white">
-                  Google Local Guide (Level 3)
-                </h3>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Active community contributor verifying educational campuses, local landmarks, and
-                  accessibility data across Bangladesh on Google Maps.
-                </p>
-              </div>
+              <h3 className="font-display text-lg font-bold text-white">
+                Google Local Guide (Level 3)
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Active community contributor verifying educational campuses, local landmarks, and
+                accessibility data across Bangladesh on Google Maps.
+              </p>
             </div>
           </div>
         </section>
