@@ -53,6 +53,23 @@ import kamrulRunImg from './assets/images/project_kamrul_run_game_1794133402301.
 import hungryKamrulImg from './assets/images/project_hungry_kamrul_1794132286269.jpg';
 import battleshipImg from './assets/images/project_battleship_strategy_1794132287923.jpg';
 import tutorkhojiImg from './assets/images/project_tutorkhoji_edtech_1794132289170.jpg';
+import algoblusterStageImg from './assets/images/algobluster_stage_team.jpg';
+import algoblusterCertImg from './assets/images/algobluster_certificate.jpg';
+import algoblusterEnvelopeImg from './assets/images/algobluster_prize_envelope.jpg';
+import algoblusterGroupImg from './assets/images/algobluster_cse_fest_group.jpg';
+import algoblusterLab1Img from './assets/images/algobluster_contest_lab_1.jpg';
+import algoblusterLab2Img from './assets/images/algobluster_contest_lab_2.jpg';
+import algoblusterLab3Img from './assets/images/algobluster_contest_lab_3.jpg';
+
+const ALGOBLUSTER_GALLERY = [
+  { src: algoblusterStageImg, label: 'Award Ceremony · CSE Fest 2026' },
+  { src: algoblusterCertImg, label: 'Certificate of Achievement' },
+  { src: algoblusterEnvelopeImg, label: 'Prize Money & Certificate' },
+  { src: algoblusterGroupImg, label: 'All Winners & Faculty · Stage' },
+  { src: algoblusterLab1Img, label: 'Team AlgoBluster · Contest Lab' },
+  { src: algoblusterLab2Img, label: 'Contest Lab · Celebration' },
+  { src: algoblusterLab3Img, label: 'Official Contest Jerseys' },
+];
 
 // Bundled high-resolution project visuals
 const PROJECT_IMAGES = {
@@ -450,6 +467,8 @@ export default function App() {
   const [activeVideoModal, setActiveVideoModal] = useState(false);
   const [selectedProjectModal, setSelectedProjectModal] = useState<ProjectItem | null>(null);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+  const [activeAlgoPhoto, setActiveAlgoPhoto] = useState(0);
+  const [algoLightboxOpen, setAlgoLightboxOpen] = useState(false);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   const openProjectModal = (project: ProjectItem) => {
@@ -521,6 +540,7 @@ export default function App() {
       if (e.key === 'Escape') {
         setActiveVideoModal(false);
         setSelectedProjectModal(null);
+        setAlgoLightboxOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -870,12 +890,12 @@ export default function App() {
               href="#competitive"
               className="group rounded-2xl border border-slate-800/80 bg-slate-900/50 p-5 hover:border-[#00f5d4]/50 transition-colors"
             >
-              <div className="text-xs text-slate-400">Hackathons &amp; Community</div>
+              <div className="text-xs text-slate-400">Contests &amp; Community</div>
               <div className="mt-1 font-display text-2xl font-bold text-[#00f5d4]">
-                Team Martian · Level 3
+                AlgoBluster · Martian
               </div>
               <div className="mt-1 text-xs text-slate-400 group-hover:text-slate-200 transition-colors">
-                NASA Space Apps BD · Google Local Guide
+                Most Emerging Team · NASA Space Apps · Local Guide
               </div>
             </a>
           </div>
@@ -1387,6 +1407,146 @@ export default function App() {
                 <span>View VJudge Profile</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
+            </div>
+          </div>
+
+          {/* Team AlgoBluster Inter-Department Programming Contest Achievement Spotlight */}
+          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
+              {/* Left 5 Cols: Interactive Photo Viewer & 7-Photo Strip */}
+              <div className="lg:col-span-5 bg-[#0b0f19] p-4 sm:p-5 flex flex-col justify-between gap-3 border-b lg:border-b-0 lg:border-r border-slate-800/80">
+                <button
+                  type="button"
+                  onClick={() => setAlgoLightboxOpen(true)}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-800/90 bg-slate-950 cursor-pointer text-left"
+                >
+                  <img
+                    src={ALGOBLUSTER_GALLERY[activeAlgoPhoto].src}
+                    alt={ALGOBLUSTER_GALLERY[activeAlgoPhoto].label}
+                    className="h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.02]"
+                  />
+                  <div className="theme-image-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="keep-white absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs text-white">
+                    <span className="font-medium truncate">
+                      {ALGOBLUSTER_GALLERY[activeAlgoPhoto].label}
+                    </span>
+                    <span className="rounded-md bg-black/60 px-2 py-0.5 font-mono text-[10px] shrink-0">
+                      {activeAlgoPhoto + 1}/{ALGOBLUSTER_GALLERY.length} · Zoom
+                    </span>
+                  </div>
+                </button>
+
+                {/* 7-Photo Thumbnail Strip */}
+                <div className="grid grid-cols-7 gap-1.5">
+                  {ALGOBLUSTER_GALLERY.map((photo, idx) => (
+                    <button
+                      key={photo.label}
+                      type="button"
+                      onClick={() => setActiveAlgoPhoto(idx)}
+                      title={photo.label}
+                      aria-label={`View ${photo.label}`}
+                      className={`relative aspect-square overflow-hidden rounded-lg border transition-all cursor-pointer ${
+                        activeAlgoPhoto === idx
+                          ? 'border-[#00f5d4] ring-2 ring-[#00f5d4]/40 scale-[1.03]'
+                          : 'border-slate-800 opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.label}
+                        className="h-full w-full object-cover object-center"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right 7 Cols: Contest Standing, VC Award & Team Story */}
+              <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                    <span className="text-[#00f5d4]">
+                      Inter-Department Programming Contest · CSE Fest 2026
+                    </span>
+                    <span className="text-slate-500" aria-hidden="true">·</span>
+                    <span className="text-slate-400">April 8, 2026</span>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="rounded-xl bg-[#00f5d4]/10 border border-[#00f5d4]/30 p-3 text-[#00f5d4] shrink-0">
+                      <Trophy className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                        Team AlgoBluster — Most Emerging Team
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        Gopalganj Science and Technology University · Members: Kamrul Hasan, Md Nafiz
+                        Iqbal &amp; Ahmed Towkir
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Key Standing Metrics */}
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Overall Rank</div>
+                      <div className="mt-0.5 font-mono text-lg sm:text-xl font-bold text-[#00f5d4] tabular-nums">
+                        9th / 21
+                      </div>
+                      <div className="text-[11px] text-slate-400">Competing w/ seniors</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">2024–2025 Batch</div>
+                      <div className="mt-0.5 font-mono text-lg sm:text-xl font-bold text-white tabular-nums">
+                        1st Place
+                      </div>
+                      <div className="text-[11px] text-slate-400">Top in session</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Special Honor</div>
+                      <div className="mt-0.5 font-display text-sm sm:text-base font-bold text-[#00f5d4]">
+                        Most Emerging
+                      </div>
+                      <div className="text-[11px] text-slate-400">Prize &amp; Certificate</div>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Represented <strong className="text-white">Team AlgoBluster</strong> at the
+                    Inter-Department Programming Contest at{' '}
+                    <strong className="text-white">
+                      Gopalganj Science and Technology University
+                    </strong>
+                    , securing <strong className="text-white">9th position among 21 teams</strong>{' '}
+                    and <strong className="text-white">1st position within the 2024–2025 session</strong>
+                    . Competing alongside senior teams and solving problems at a comparable level
+                    highlighted our consistency, algorithmic mindset, and teamwork.
+                  </p>
+
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Honored as the <strong className="text-white">Most Emerging Team</strong> on
+                    April 8, with prize money and official Certificate of Achievement formally
+                    awarded by Vice Chancellor{' '}
+                    <strong className="text-white">Professor Dr. Hossain Uddin Shekhar</strong> of
+                    Gopalganj Science and Technology University.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+                  <span className="text-xs font-mono text-slate-400">
+                    CSE Programming Club · Department of CSE
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setAlgoLightboxOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#00f5d4] px-4 py-2 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Award className="h-3.5 w-3.5" />
+                    <span>View Certificate &amp; Photos ({ALGOBLUSTER_GALLERY.length})</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2152,6 +2312,63 @@ export default function App() {
                   <span>Watch YouTube Pitch</span>
                 </a>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TEAM ALGOBLUSTER GALLERY LIGHTBOX MODAL */}
+      {algoLightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Team AlgoBluster — Contest & Certificate Gallery"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setAlgoLightboxOpen(false)}
+        >
+          <div
+            className="theme-dark-modal w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-3">
+              <div>
+                <div className="text-xs font-mono text-[#00f5d4]">
+                  Inter-Department Programming Contest · April 8, 2026
+                </div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white mt-0.5">
+                  Team AlgoBluster — {ALGOBLUSTER_GALLERY[activeAlgoPhoto].label}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAlgoLightboxOpen(false)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center">
+              <img
+                src={ALGOBLUSTER_GALLERY[activeAlgoPhoto].src}
+                alt={ALGOBLUSTER_GALLERY[activeAlgoPhoto].label}
+                className="max-h-[60vh] w-full object-contain"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {ALGOBLUSTER_GALLERY.map((photo, idx) => (
+                <button
+                  key={photo.label}
+                  type="button"
+                  onClick={() => setActiveAlgoPhoto(idx)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                    activeAlgoPhoto === idx ? 'filter-tab-active' : 'filter-tab-idle border border-slate-800'
+                  }`}
+                >
+                  {photo.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>

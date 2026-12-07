@@ -392,3 +392,9 @@ html.light .filter-tab-idle:focus-visible {
   transform: scale(0.97);
 }
 
+.keep-white,
+.keep-white * {
+  color: #ffffff !important;
+}
+
+
