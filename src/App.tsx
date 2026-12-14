@@ -61,6 +61,7 @@ import algoblusterLab1Img from './assets/images/algobluster_contest_lab_1.jpg';
 import algoblusterLab2Img from './assets/images/algobluster_contest_lab_2.jpg';
 import algoblusterLab3Img from './assets/images/algobluster_contest_lab_3.jpg';
 import nasaCertImg from './assets/images/nasa_space_apps_2026_certificate.jpg';
+import cubeSolverImg from './assets/images/project_cube_solver.jpg';
 
 const MARSWALK_GALLERY = [
   { src: marswalkImg, label: 'MARSWALK — Interactive Mars Mission Planner' },
@@ -87,6 +88,7 @@ const PROJECT_IMAGES = {
   marswalk: marswalkImg,
   aurixCover: aurixCoverImg,
   racingCarX: racingCarXImg,
+  cubeSolver: cubeSolverImg,
   kamrulRun: kamrulRunImg,
   hungryKamrul: hungryKamrulImg,
   battleship: battleshipImg,
@@ -224,6 +226,37 @@ const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://racing-carx.vercel.app/',
     liveLabel: 'Play Live Demo',
     githubUrl: 'https://github.com/kamrulhasan2005/Racing-CarX',
+    githubLabel: 'View Source on GitHub',
+  },
+  {
+    id: 'cube-solver',
+    title: "Cube Solver — All-in-One Rubik's Cube Solving & Learning Platform",
+    subtitle: 'Interactive 3D Puzzle, Speedcubing & Algorithm Suite',
+    categoryLabel: '3D Visualization & Algorithms · React PWA',
+    filterCategory: 'web',
+    tagline: "Let's Solve, Learn & Improve!",
+    description:
+      "A feature-rich web platform supporting 2×2, 3×3, 4×4, and 5×5 Rubik's Cubes with Beginner and Advanced solving algorithms, mathematical cube-state validation, 360° interactive 3D layer-turn animations, multiple input modes (2D grid, 3D stickers, camera scan, photo upload), step-by-step Video/Manual solution player in Bangla & English, a WCA 15s inspection speedcubing timer (PB, Ao5, Ao12), tutorials, and installable offline PWA support.",
+    highlights: [
+      'Multi-Size Solvers & Validation: Beginner and Advanced solving algorithms for 2×2, 3×3, 4×4, and 5×5 cubes with real-time mathematical cube-state validation',
+      '4 Input Modes & 3D Solution Player: 2D color grid, direct 3D sticker selection, camera scanning, and photo upload paired with Video/Manual playback (Play, Pause, Next, Prev, Undo/Redo) and Bangla & English explanations',
+      'Speedcubing & Practice Suite: WCA 15-second inspection timer tracking Personal Best (PB), Ao5, and Ao12, animated scramble previews, interactive tutorials, algorithm practice, Virtual Play Cube, Dark/Light themes, and offline PWA persistence',
+    ],
+    techMeta:
+      'React · 3D Visualization · 2×2–5×5 Solvers · Camera Scanning · WCA Timer · Bangla & English · Offline PWA',
+    techBadges: [
+      'React',
+      '3D Visualization',
+      '2×2–5×5 Solvers',
+      'Camera Scan',
+      'WCA Timer (Ao5/Ao12)',
+      'Bangla & English',
+      'Offline PWA',
+    ],
+    image: PROJECT_IMAGES.cubeSolver,
+    liveUrl: 'https://cube-solver-dun.vercel.app/',
+    liveLabel: 'Launch Live App',
+    githubUrl: 'https://github.com/kamrulhasan2005/Cube-Solver.git',
     githubLabel: 'View Source on GitHub',
   },
   {
@@ -848,7 +881,7 @@ export default function App() {
                   { name: 'MARSWALK', url: 'https://silver-lebkuchen-3ebe8c.netlify.app/' },
                   { name: 'AURIX', url: 'https://aurix-commodity-calculator.vercel.app/' },
                   { name: 'Racing-CarX', url: 'https://racing-carx.vercel.app/' },
-                  { name: 'Kamrul Run', url: 'https://kamrul-run.ai.studio' },
+                  { name: 'Cube Solver', url: 'https://cube-solver-dun.vercel.app/' },
                 ].map((item) => (
                   <a
                     key={item.name}
@@ -906,7 +939,7 @@ export default function App() {
                 {PROJECTS.length} Projects
               </div>
               <div className="mt-1 text-xs text-slate-400 group-hover:text-slate-200 transition-colors">
-                MARSWALK · AURIX · Racing-CarX · Kamrul Run · Hungry Kamrul · Battleship · TutorKhoji
+                MARSWALK · AURIX · Racing-CarX · Cube Solver · Kamrul Run · Hungry Kamrul · Battleship · TutorKhoji
               </div>
             </a>
 
