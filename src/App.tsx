@@ -28,6 +28,7 @@ import {
   RotateCcw,
   Sun,
   Moon,
+  Users,
 } from 'lucide-react';
 
 import marswalkImg from './assets/images/project_marswalk_planner_1794132285512.jpg';
@@ -62,6 +63,9 @@ import algoblusterLab2Img from './assets/images/algobluster_contest_lab_2.jpg';
 import algoblusterLab3Img from './assets/images/algobluster_contest_lab_3.jpg';
 import nasaCertImg from './assets/images/nasa_space_apps_2026_certificate.jpg';
 import cubeSolverImg from './assets/images/project_cube_solver.jpg';
+import nhspcVolunteerImg from './assets/images/nhspc_2026_volunteer_coordinator.jpg';
+import nhspcGroupImg from './assets/images/nhspc_2026_group_stage.jpg';
+import nhspcCampusImg from './assets/images/nhspc_2026_campus_banners.jpg';
 
 const MARSWALK_GALLERY = [
   { src: marswalkImg, label: 'MARSWALK — Interactive Mars Mission Planner' },
@@ -81,6 +85,12 @@ const ALGOBLUSTER_GALLERY = [
   { src: algoblusterLab1Img, label: 'Team AlgoBluster · Contest Lab' },
   { src: algoblusterLab2Img, label: 'Contest Lab · Celebration' },
   { src: algoblusterLab3Img, label: 'Official Contest Jerseys' },
+];
+
+const NHSPC_GALLERY = [
+  { src: nhspcVolunteerImg, label: 'Volunteer Coordinators · NHSPC 2026' },
+  { src: nhspcGroupImg, label: 'Organizing Team, Faculty & Participants · GSTU' },
+  { src: nhspcCampusImg, label: 'NHSPC 2026 Regional Banners · GSTU Campus' },
 ];
 
 // Bundled high-resolution project visuals
@@ -525,6 +535,8 @@ export default function App() {
   const [algoLightboxOpen, setAlgoLightboxOpen] = useState(false);
   const [activeNasaPhoto, setActiveNasaPhoto] = useState(0);
   const [nasaCertOpen, setNasaCertOpen] = useState(false);
+  const [activeNhspcPhoto, setActiveNhspcPhoto] = useState(0);
+  const [nhspcLightboxOpen, setNhspcLightboxOpen] = useState(false);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
 
   const openProjectModal = (project: ProjectItem) => {
@@ -598,6 +610,7 @@ export default function App() {
         setSelectedProjectModal(null);
         setAlgoLightboxOpen(false);
         setNasaCertOpen(false);
+        setNhspcLightboxOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -952,7 +965,7 @@ export default function App() {
                 AlgoBluster · The Martians
               </div>
               <div className="mt-1 text-xs text-slate-400 group-hover:text-slate-200 transition-colors">
-                Most Emerging Team · Galactic Problem Solver · Local Guide
+                Most Emerging Team · Galactic Solver · NHSPC &apos;26 Coordinator
               </div>
             </a>
           </div>
@@ -1773,6 +1786,152 @@ export default function App() {
                       <span>GitHub</span>
                     </a>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* National High School Programming Contest (NHSPC) 2026 — Volunteer Coordinator Spotlight */}
+          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
+              {/* Left 5 Cols: Interactive Event Photo Viewer & 3-Photo Strip */}
+              <div className="lg:col-span-5 bg-[#0b0f19] p-4 sm:p-5 flex flex-col justify-between gap-3 border-b lg:border-b-0 lg:border-r border-slate-800/80">
+                <button
+                  type="button"
+                  onClick={() => setNhspcLightboxOpen(true)}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-800/90 bg-slate-950 cursor-pointer text-left"
+                >
+                  <img
+                    src={NHSPC_GALLERY[activeNhspcPhoto].src}
+                    alt={NHSPC_GALLERY[activeNhspcPhoto].label}
+                    className="h-full w-full object-cover object-center transition-transform duration-200 group-hover:scale-[1.02]"
+                  />
+                  <div className="theme-image-overlay pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                  <div className="keep-white absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs text-white">
+                    <span className="font-medium truncate">
+                      {NHSPC_GALLERY[activeNhspcPhoto].label}
+                    </span>
+                    <span className="rounded-md bg-black/60 px-2 py-0.5 font-mono text-[10px] shrink-0">
+                      {activeNhspcPhoto + 1}/{NHSPC_GALLERY.length} · Zoom
+                    </span>
+                  </div>
+                </button>
+
+                <div className="grid grid-cols-3 gap-2">
+                  {NHSPC_GALLERY.map((photo, idx) => (
+                    <button
+                      key={photo.label}
+                      type="button"
+                      onClick={() => setActiveNhspcPhoto(idx)}
+                      title={photo.label}
+                      aria-label={`View ${photo.label}`}
+                      className={`flex items-center gap-2 rounded-lg border p-1.5 text-left transition-all cursor-pointer ${
+                        activeNhspcPhoto === idx
+                          ? 'border-[#00f5d4] bg-slate-900 ring-1 ring-[#00f5d4]/40'
+                          : 'border-slate-800 bg-slate-950/60 opacity-75 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={photo.src}
+                        alt={photo.label}
+                        className="h-10 w-12 rounded object-cover shrink-0"
+                      />
+                      <span className="text-[11px] font-medium text-slate-200 line-clamp-2">
+                        {idx === 0 ? 'Coordinators' : idx === 1 ? 'Team & Stage' : 'Campus'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right 7 Cols: Organizing Leadership, Outreach & Technical Setup Story */}
+              <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                    <span className="text-[#00f5d4]">
+                      National High School Programming Contest 2026 · Regional Selection
+                    </span>
+                    <span className="text-slate-500" aria-hidden="true">·</span>
+                    <span className="text-slate-400">May 16, 2026</span>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="rounded-xl bg-[#00f5d4]/10 border border-[#00f5d4]/30 p-3 text-[#00f5d4] shrink-0">
+                      <Users className="h-6 w-6" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-white">
+                        Volunteer Coordinator &amp; Event Organizer — NHSPC 2026
+                      </h3>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        Department of CSE, Gopalganj Science and Technology University (GSTU) · ICT
+                        Division &amp; BCC
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Key Event Ownership Metrics */}
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">School Outreach</div>
+                      <div className="mt-0.5 font-display text-sm sm:text-base font-bold text-[#00f5d4]">
+                        Mentorship
+                      </div>
+                      <div className="text-[11px] text-slate-400">Briefing &amp; registration</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Lab Infrastructure</div>
+                      <div className="mt-0.5 font-mono text-sm sm:text-base font-bold text-white">
+                        Ubuntu PCs
+                      </div>
+                      <div className="text-[11px] text-slate-400">Room &amp; OS setup</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-800/80 bg-[#0b0f19] p-3">
+                      <div className="text-[11px] text-slate-400">Event Execution</div>
+                      <div className="mt-0.5 font-display text-sm sm:text-base font-bold text-[#00f5d4]">
+                        End-to-End
+                      </div>
+                      <div className="text-[11px] text-slate-400">Meals &amp; Prize Giving</div>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    Behind every successful event, there is a team working silently. As a{' '}
+                    <strong className="text-white">Volunteer Coordinator</strong> for the{' '}
+                    <strong className="text-white">
+                      National High School Programming Contest (NHSPC) 2026
+                    </strong>{' '}
+                    regional round hosted at the{' '}
+                    <strong className="text-white">Department of CSE, GSTU</strong>, I visited local
+                    high schools to introduce students to programming, explained the competition
+                    format, collected participant details, and guided their registration and
+                    applications.
+                  </p>
+
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    On campus, I helped prepare contest rooms and configure{' '}
+                    <strong className="text-white">Ubuntu</strong> workstations for participants,
+                    coordinated contest-day logistics including hospitality and participant meals,
+                    and supported the closing{' '}
+                    <strong className="text-white">Prize Giving Ceremony</strong>. Organizing a
+                    national-level <strong className="text-white">ICT Division &amp; BCC</strong>{' '}
+                    contest gave me hands-on experience in leadership, student mentorship, and team
+                    operations.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+                  <span className="text-xs font-mono text-slate-400">
+                    School Outreach · Ubuntu Lab Setup · Hospitality &amp; Awards
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setNhspcLightboxOpen(true)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#00f5d4] px-4 py-2 text-xs font-semibold text-[#0b0f19] hover:bg-[#00f5d4]/90 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <Users className="h-3.5 w-3.5" />
+                    <span>View Event Photos ({NHSPC_GALLERY.length})</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -2631,6 +2790,63 @@ export default function App() {
                 <span>Open MARSWALK Live App</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* NHSPC 2026 EVENT GALLERY LIGHTBOX MODAL */}
+      {nhspcLightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="National High School Programming Contest 2026 — Event Photo Gallery"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setNhspcLightboxOpen(false)}
+        >
+          <div
+            className="theme-dark-modal w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl border border-slate-800 bg-[#0b0f19] p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-3">
+              <div>
+                <div className="text-xs font-mono text-[#00f5d4]">
+                  National High School Programming Contest 2026 · May 16, 2026 · GSTU
+                </div>
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white mt-0.5">
+                  NHSPC 2026 — {NHSPC_GALLERY[activeNhspcPhoto].label}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNhspcLightboxOpen(false)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center">
+              <img
+                src={NHSPC_GALLERY[activeNhspcPhoto].src}
+                alt={NHSPC_GALLERY[activeNhspcPhoto].label}
+                className="max-h-[60vh] w-full object-contain"
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-1.5">
+              {NHSPC_GALLERY.map((photo, idx) => (
+                <button
+                  key={photo.label}
+                  type="button"
+                  onClick={() => setActiveNhspcPhoto(idx)}
+                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium cursor-pointer ${
+                    activeNhspcPhoto === idx ? 'filter-tab-active' : 'filter-tab-idle border border-slate-800'
+                  }`}
+                >
+                  {photo.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
